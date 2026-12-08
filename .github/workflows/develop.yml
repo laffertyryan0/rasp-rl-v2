@@ -1,0 +1,136 @@
+name: Autonomous development
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  issue_comment:
+    types: [created]
+permissions: {}
+concurrency:
+  group: autonomous-development
+  cancel-in-progress: false
+jobs:
+  propose:
+    if: github.event_name == 'issue_comment' && github.event.issue.pull_request && startsWith(github.event.comment.body, '@agent ') || github.event_name != 'issue_comment' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    environment: autonomous
+    timeout-minutes: 360
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      active: ${{ steps.plan.outputs.active }}
+      mode: ${{ steps.plan.outputs.mode }}
+      number: ${{ steps.plan.outputs.number }}
+      branch: ${{ steps.plan.outputs.branch }}
+      head: ${{ steps.plan.outputs.head }}
+      base: ${{ steps.plan.outputs.base }}
+      base_sha: ${{ steps.plan.outputs.base_sha }}
+      changed: ${{ steps.agent.outputs.changed }}
+      agent_ok: ${{ steps.agent.outputs.agent_ok }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I automation/agent.py plan "$PWD" "$RUNNER_TEMP/prompt.txt"
+      - uses: actions/checkout@v4
+        if: steps.plan.outputs.active == 'true'
+        with:
+          ref: ${{ steps.plan.outputs.head }}
+          path: baseline
+          persist-credentials: false
+      - uses: actions/cache@v4
+        if: steps.plan.outputs.active == 'true'
+        with:
+          path: ${{ runner.temp }}/opencode-bin
+          key: opencode-2.4.5-linux-x64-baseline-v1
+      - name: Install cached native binary
+        if: steps.plan.outputs.active == 'true'
+        run: bash automation/install-opencode.sh "$RUNNER_TEMP/opencode-bin"
+      - name: Run OpenCode
+        if: steps.plan.outputs.active == 'true'
+        id: agent
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          OPENAI_CONTEXT_TOKENS: ${{ vars.OPENAI_CONTEXT_TOKENS }}
+          OPENAI_OUTPUT_TOKENS: ${{ vars.OPENAI_OUTPUT_TOKENS }}
+          MODE: ${{ steps.plan.outputs.mode }}
+        run: python3 -I automation/agent.py develop "$PWD/baseline" "$RUNNER_TEMP/opencode-bin/opencode" "$RUNNER_TEMP/prompt.txt" "$RUNNER_TEMP/proposal"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.plan.outputs.active == 'true'
+        with:
+          name: proposal
+          path: ${{ runner.temp }}/proposal/
+          if-no-files-found: warn
+          retention-days: 7
+  verify:
+    needs: propose
+    if: needs.propose.outputs.active == 'true' && (needs.propose.outputs.changed == 'true' || needs.propose.outputs.mode == 'test')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.propose.outputs.base_sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.propose.outputs.head }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: proposal
+          path: ${{ runner.temp }}/proposal
+      - name: Apply patch using trusted code
+        run: python3 -I automation/agent.py apply "$PWD/candidate" "$RUNNER_TEMP/proposal/change.patch"
+      - name: Test candidate in fresh container without secrets
+        run: |
+          docker run --rm --init --user "$(id -u):$(id -g)" --cap-drop=ALL --security-opt=no-new-privileges \
+            --mount "type=bind,src=$PWD/candidate,dst=/workspace" --workdir /workspace -e HOME=/tmp/check-home \
+            python:3.11-bookworm bash -ec 'mkdir -p "$HOME"; python3 -m unittest discover -s automation/tests -v; bash project/check.sh'
+  publish:
+    needs: [propose, verify]
+    if: always() && needs.propose.outputs.active == 'true'
+    runs-on: ubuntu-24.04
+    environment: autonomous
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.propose.outputs.base_sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.propose.outputs.head }}
+          path: candidate
+          token: ${{ secrets.PUBLISH_TOKEN || github.token }}
+      - uses: actions/download-artifact@v4
+        if: needs.propose.result == 'success'
+        with:
+          name: proposal
+          path: ${{ runner.temp }}/proposal
+      - name: Publish and conditionally merge exact tested changes
+        env:
+          GH_TOKEN: ${{ secrets.PUBLISH_TOKEN || github.token }}
+          MODE: ${{ needs.propose.outputs.mode }}
+          NUMBER: ${{ needs.propose.outputs.number }}
+          BRANCH: ${{ needs.propose.outputs.branch }}
+          HEAD_SHA: ${{ needs.propose.outputs.head }}
+          BASE: ${{ needs.propose.outputs.base }}
+          BASE_SHA: ${{ needs.propose.outputs.base_sha }}
+          AGENT_OK: ${{ needs.propose.outputs.agent_ok }}
+          PROPOSE_RESULT: ${{ needs.propose.result }}
+          VERIFY_RESULT: ${{ needs.verify.result }}
+          AUTO_MERGE: ${{ vars.AUTO_MERGE }}
+        run: python3 -I automation/agent.py publish "$PWD/candidate" "$RUNNER_TEMP/proposal"

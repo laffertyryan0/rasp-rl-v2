@@ -1,0 +1,20 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check project in isolated container
+        run: |
+          docker run --rm --init --user "$(id -u):$(id -g)" --cap-drop=ALL --security-opt=no-new-privileges \
+            --mount "type=bind,src=$PWD,dst=/workspace" --workdir /workspace -e HOME=/tmp/check-home \
+            python:3.11-bookworm bash -ec 'mkdir -p "$HOME"; python3 -m unittest discover -s automation/tests -v; bash project/check.sh'

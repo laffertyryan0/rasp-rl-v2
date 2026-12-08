@@ -1,0 +1,5 @@
+# RASP-RL: research mission
+
+Test whether reinforcement learning can specialize a coding/reasoning LLM to generate correct, resource-efficient RASP programs and eventually discover trainable language-model architectures. The longer-term objective is increasingly capable, modular RASP-native transformer synthesis and memory-efficient direct execution. Neither arbitrary architecture size nor competitive language modeling is established. Start with real Tracr compilation and a measurable end-to-end learning experiment. The generator is distinct from the generated model.
+
+Use upstream Tracr's RASP API and compiler first. Avoid creating a custom DSL, compiler, interpreter, autonomous framework or remote approval service before an actual experiment demonstrates the need. Generated programs are untrusted: represent a small subset as validated expressions or a structured format mapped to Tracr, never unrestricted Python execution. Build modules and trainable parameters only when the baseline has evidence.

@@ -1,0 +1,2 @@
+# Current state
+Fresh restart. A real Tracr reverse-compilation script and fail-closed check command are supplied but the dependencies and live compilation were not available in the starter author's environment. No results have yet been observed. The first action is to run `bash project/check.sh`, troubleshoot actual failures, run `JAX_PLATFORMS=cpu .venv/bin/python examples/compile_smoke.py results/reverse.json` once it succeeds, then test a causal program. Do not invent `results/reverse.json` or treat bootstrap syntax tests as experimental evidence.
