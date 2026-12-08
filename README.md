@@ -7,9 +7,10 @@ A deliberately small experiment: train a generator to write correct RASP program
 ```bash
 bash project/check.sh
 JAX_PLATFORMS=cpu .venv/bin/python examples/compile_smoke.py results/reverse.json
+JAX_PLATFORMS=cpu .venv/bin/python examples/causal_smoke.py results/causal.json
 ```
 
-This installs candidate pinned dependencies, compiles Tracr's reverse program and checks actual transformer inference against independent reversal on multiple sequences. It prints actual parameter count, raw parameter bytes, timing and versions. Reverse is noncausal; a causal example is the next step. No Tracr result is claimed yet. See `project/ROADMAP.md` for acceptance gates. If the pins fail, fix them and record the tested versions rather than skipping compilation. This example follows upstream Tracr's documented reverse program: https://github.com/google-deepmind/tracr
+This installs the pinned dependencies, compiles Tracr's reverse program and checks actual transformer inference against independent reversal on multiple sequences. It prints actual parameter count, raw parameter bytes, timing and versions. Reverse is noncausal. The separate causal smoke compiles previous-token and fraction-so-far programs with causal attention, checks them against independent references, and verifies that future tokens cannot change earlier outputs. Observed results are recorded in `results/reverse.json` and `results/causal.json`; see `project/STATE.md` for the current evidence and remaining work. If the pins fail, fix them and record the tested versions rather than skipping compilation. The reverse example follows upstream Tracr's documented program: https://github.com/google-deepmind/tracr
 
 ## Autonomous development
 
