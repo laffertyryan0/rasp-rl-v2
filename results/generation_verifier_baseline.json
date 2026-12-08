@@ -1,0 +1,1849 @@
+{
+  "candidate_file": "results/candidates.jsonl",
+  "candidate_source": "openai-compatible",
+  "credential_free": true,
+  "experiment": "ordinary_prompting_verifier_baseline",
+  "model": "amazon-ergo-1-0",
+  "seed": 20261208,
+  "tasks": {
+    "fraction_so_far": {
+      "candidates": 5,
+      "compilable": 0,
+      "mean_reward": 0.0,
+      "reports": [
+        {
+          "case_sets": {},
+          "causality": null,
+          "compilable": false,
+          "compile_seconds": null,
+          "error": "compile failure: NotImplementedError: Unsupported RASP expressions:\naggregate: An aggregate's output encoding must match its input encoding. Input: Encoding.CATEGORICAL   Output: Encoding.NUMERICAL  ",
+          "expression": {
+            "op": "aggregate",
+            "selector": {
+              "comparison": "<=",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "op": "indices"
+              }
+            },
+            "value": {
+              "op": "numerical",
+              "value": {
+                "comparison": "==",
+                "left": {
+                  "op": "tokens"
+                },
+                "op": "compare",
+                "right": 1
+              }
+            }
+          },
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "reward": 0.0,
+          "reward_components": null,
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "fraction_so_far",
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": null
+        },
+        {
+          "case_sets": {},
+          "causality": null,
+          "compilable": false,
+          "compile_seconds": null,
+          "error": "invalid expression: expression node must be a JSON object",
+          "expression": null,
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "reward": 0.0,
+          "reward_components": null,
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "fraction_so_far",
+          "valid": false,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": null
+        },
+        {
+          "case_sets": {},
+          "causality": null,
+          "compilable": false,
+          "compile_seconds": null,
+          "error": "compile failure: NotImplementedError: Unsupported RASP expressions:\naggregate: An aggregate's output encoding must match its input encoding. Input: Encoding.CATEGORICAL   Output: Encoding.NUMERICAL  ",
+          "expression": {
+            "op": "aggregate",
+            "selector": {
+              "comparison": "<=",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "op": "indices"
+              }
+            },
+            "value": {
+              "op": "numerical",
+              "value": {
+                "comparison": "==",
+                "left": {
+                  "op": "tokens"
+                },
+                "op": "compare",
+                "right": 1
+              }
+            }
+          },
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "reward": 0.0,
+          "reward_components": null,
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "fraction_so_far",
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": null
+        },
+        {
+          "case_sets": {},
+          "causality": null,
+          "compilable": false,
+          "compile_seconds": null,
+          "error": "compile failure: NotImplementedError: Unsupported RASP expressions:\naggregate: An aggregate's output encoding must match its input encoding. Input: Encoding.CATEGORICAL   Output: Encoding.NUMERICAL  ",
+          "expression": {
+            "op": "aggregate",
+            "selector": {
+              "comparison": "<=",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "op": "indices"
+              }
+            },
+            "value": {
+              "op": "numerical",
+              "value": {
+                "comparison": "==",
+                "left": {
+                  "op": "tokens"
+                },
+                "op": "compare",
+                "right": 1
+              }
+            }
+          },
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "reward": 0.0,
+          "reward_components": null,
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "fraction_so_far",
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": null
+        },
+        {
+          "case_sets": {},
+          "causality": null,
+          "compilable": false,
+          "compile_seconds": null,
+          "error": "compile failure: NotImplementedError: Unsupported RASP expressions:\naggregate: An aggregate's output encoding must match its input encoding. Input: Encoding.CATEGORICAL   Output: Encoding.NUMERICAL  ",
+          "expression": {
+            "op": "aggregate",
+            "selector": {
+              "comparison": "<=",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "op": "indices"
+              }
+            },
+            "value": {
+              "op": "numerical",
+              "value": {
+                "comparison": "==",
+                "left": {
+                  "op": "tokens"
+                },
+                "op": "compare",
+                "right": 1
+              }
+            }
+          },
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "reward": 0.0,
+          "reward_components": null,
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "fraction_so_far",
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": null
+        }
+      ],
+      "sandbox_errors": 0,
+      "task_id": "fraction_so_far",
+      "valid": 4
+    },
+    "histogram": {
+      "candidates": 5,
+      "compilable": 5,
+      "mean_reward": 0.9998947000000001,
+      "reports": [
+        {
+          "case_sets": {
+            "family_generalization": {
+              "cases_total": 113,
+              "description": "constant, alternating, monotone, and repeated-motif sequences; visible cases excluded",
+              "error": null,
+              "inference_seconds": 0.6722897710001234,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 113,
+              "mismatches": [],
+              "name": "family_generalization",
+              "positions_checked": 480,
+              "seed": null,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 113,
+              "undefined_positions_skipped": 0
+            },
+            "hidden_random": {
+              "cases_total": 48,
+              "description": "48 seeded random sequences over lengths 1..5, excluding all visible prompt cases",
+              "error": null,
+              "inference_seconds": 1.1112997049999649,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 48,
+              "mismatches": [],
+              "name": "hidden_random",
+              "positions_checked": 219,
+              "seed": 20261208,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 48,
+              "undefined_positions_skipped": 0
+            },
+            "length_generalization": {
+              "cases_total": 113,
+              "description": "lengths 4..5: exhaustive length 4, seeded sample of longer lengths; visible cases excluded",
+              "error": null,
+              "inference_seconds": 0.6668839400001616,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 113,
+              "mismatches": [],
+              "name": "length_generalization",
+              "positions_checked": 484,
+              "seed": 20261209,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 113,
+              "undefined_positions_skipped": 0
+            }
+          },
+          "causality": {
+            "applicable": false,
+            "passed": true
+          },
+          "compilable": true,
+          "compile_seconds": 0.9987797290000344,
+          "error": null,
+          "expression": {
+            "op": "selector_width",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "tokens"
+              },
+              "op": "select",
+              "queries": {
+                "op": "tokens"
+              }
+            }
+          },
+          "parameter_bytes_uncompressed": 4212,
+          "parameter_count": 1053,
+          "reward": 0.9998947,
+          "reward_components": {
+            "causality_gate": 1.0,
+            "hidden_accuracy_macro": 1.0,
+            "hidden_accuracy_micro": 1.0,
+            "resource_penalty": 0.0001053,
+            "reward": 0.9998947
+          },
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "histogram",
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": {
+            "cases_total": 16,
+            "note": "visible prompt cases are diagnostics only and excluded from reward",
+            "transformer_accuracy": 1.0,
+            "transformer_cases_passed": 16
+          }
+        },
+        {
+          "case_sets": {
+            "family_generalization": {
+              "cases_total": 113,
+              "description": "constant, alternating, monotone, and repeated-motif sequences; visible cases excluded",
+              "error": null,
+              "inference_seconds": 0.6710665339999196,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 113,
+              "mismatches": [],
+              "name": "family_generalization",
+              "positions_checked": 480,
+              "seed": null,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 113,
+              "undefined_positions_skipped": 0
+            },
+            "hidden_random": {
+              "cases_total": 48,
+              "description": "48 seeded random sequences over lengths 1..5, excluding all visible prompt cases",
+              "error": null,
+              "inference_seconds": 1.1361807739999676,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 48,
+              "mismatches": [],
+              "name": "hidden_random",
+              "positions_checked": 219,
+              "seed": 20261208,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 48,
+              "undefined_positions_skipped": 0
+            },
+            "length_generalization": {
+              "cases_total": 113,
+              "description": "lengths 4..5: exhaustive length 4, seeded sample of longer lengths; visible cases excluded",
+              "error": null,
+              "inference_seconds": 0.6669896979999521,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 113,
+              "mismatches": [],
+              "name": "length_generalization",
+              "positions_checked": 484,
+              "seed": 20261209,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 113,
+              "undefined_positions_skipped": 0
+            }
+          },
+          "causality": {
+            "applicable": false,
+            "passed": true
+          },
+          "compilable": true,
+          "compile_seconds": 1.031378114999825,
+          "error": null,
+          "expression": {
+            "op": "selector_width",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "tokens"
+              },
+              "op": "select",
+              "queries": {
+                "op": "tokens"
+              }
+            }
+          },
+          "parameter_bytes_uncompressed": 4212,
+          "parameter_count": 1053,
+          "reward": 0.9998947,
+          "reward_components": {
+            "causality_gate": 1.0,
+            "hidden_accuracy_macro": 1.0,
+            "hidden_accuracy_micro": 1.0,
+            "resource_penalty": 0.0001053,
+            "reward": 0.9998947
+          },
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "histogram",
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": {
+            "cases_total": 16,
+            "note": "visible prompt cases are diagnostics only and excluded from reward",
+            "transformer_accuracy": 1.0,
+            "transformer_cases_passed": 16
+          }
+        },
+        {
+          "case_sets": {
+            "family_generalization": {
+              "cases_total": 113,
+              "description": "constant, alternating, monotone, and repeated-motif sequences; visible cases excluded",
+              "error": null,
+              "inference_seconds": 0.6757118929999706,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 113,
+              "mismatches": [],
+              "name": "family_generalization",
+              "positions_checked": 480,
+              "seed": null,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 113,
+              "undefined_positions_skipped": 0
+            },
+            "hidden_random": {
+              "cases_total": 48,
+              "description": "48 seeded random sequences over lengths 1..5, excluding all visible prompt cases",
+              "error": null,
+              "inference_seconds": 1.1310115399999177,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 48,
+              "mismatches": [],
+              "name": "hidden_random",
+              "positions_checked": 219,
+              "seed": 20261208,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 48,
+              "undefined_positions_skipped": 0
+            },
+            "length_generalization": {
+              "cases_total": 113,
+              "description": "lengths 4..5: exhaustive length 4, seeded sample of longer lengths; visible cases excluded",
+              "error": null,
+              "inference_seconds": 0.6712986019999789,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 113,
+              "mismatches": [],
+              "name": "length_generalization",
+              "positions_checked": 484,
+              "seed": 20261209,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 113,
+              "undefined_positions_skipped": 0
+            }
+          },
+          "causality": {
+            "applicable": false,
+            "passed": true
+          },
+          "compilable": true,
+          "compile_seconds": 1.0252484829998139,
+          "error": null,
+          "expression": {
+            "op": "selector_width",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "tokens"
+              },
+              "op": "select",
+              "queries": {
+                "op": "tokens"
+              }
+            }
+          },
+          "parameter_bytes_uncompressed": 4212,
+          "parameter_count": 1053,
+          "reward": 0.9998947,
+          "reward_components": {
+            "causality_gate": 1.0,
+            "hidden_accuracy_macro": 1.0,
+            "hidden_accuracy_micro": 1.0,
+            "resource_penalty": 0.0001053,
+            "reward": 0.9998947
+          },
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "histogram",
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": {
+            "cases_total": 16,
+            "note": "visible prompt cases are diagnostics only and excluded from reward",
+            "transformer_accuracy": 1.0,
+            "transformer_cases_passed": 16
+          }
+        },
+        {
+          "case_sets": {
+            "family_generalization": {
+              "cases_total": 113,
+              "description": "constant, alternating, monotone, and repeated-motif sequences; visible cases excluded",
+              "error": null,
+              "inference_seconds": 0.6716399049998927,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 113,
+              "mismatches": [],
+              "name": "family_generalization",
+              "positions_checked": 480,
+              "seed": null,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 113,
+              "undefined_positions_skipped": 0
+            },
+            "hidden_random": {
+              "cases_total": 48,
+              "description": "48 seeded random sequences over lengths 1..5, excluding all visible prompt cases",
+              "error": null,
+              "inference_seconds": 1.1284041480000724,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 48,
+              "mismatches": [],
+              "name": "hidden_random",
+              "positions_checked": 219,
+              "seed": 20261208,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 48,
+              "undefined_positions_skipped": 0
+            },
+            "length_generalization": {
+              "cases_total": 113,
+              "description": "lengths 4..5: exhaustive length 4, seeded sample of longer lengths; visible cases excluded",
+              "error": null,
+              "inference_seconds": 0.6668354149999232,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 113,
+              "mismatches": [],
+              "name": "length_generalization",
+              "positions_checked": 484,
+              "seed": 20261209,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 113,
+              "undefined_positions_skipped": 0
+            }
+          },
+          "causality": {
+            "applicable": false,
+            "passed": true
+          },
+          "compilable": true,
+          "compile_seconds": 1.029996767000057,
+          "error": null,
+          "expression": {
+            "op": "selector_width",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "tokens"
+              },
+              "op": "select",
+              "queries": {
+                "op": "tokens"
+              }
+            }
+          },
+          "parameter_bytes_uncompressed": 4212,
+          "parameter_count": 1053,
+          "reward": 0.9998947,
+          "reward_components": {
+            "causality_gate": 1.0,
+            "hidden_accuracy_macro": 1.0,
+            "hidden_accuracy_micro": 1.0,
+            "resource_penalty": 0.0001053,
+            "reward": 0.9998947
+          },
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "histogram",
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": {
+            "cases_total": 16,
+            "note": "visible prompt cases are diagnostics only and excluded from reward",
+            "transformer_accuracy": 1.0,
+            "transformer_cases_passed": 16
+          }
+        },
+        {
+          "case_sets": {
+            "family_generalization": {
+              "cases_total": 113,
+              "description": "constant, alternating, monotone, and repeated-motif sequences; visible cases excluded",
+              "error": null,
+              "inference_seconds": 0.6711200489999101,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 113,
+              "mismatches": [],
+              "name": "family_generalization",
+              "positions_checked": 480,
+              "seed": null,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 113,
+              "undefined_positions_skipped": 0
+            },
+            "hidden_random": {
+              "cases_total": 48,
+              "description": "48 seeded random sequences over lengths 1..5, excluding all visible prompt cases",
+              "error": null,
+              "inference_seconds": 1.1069532359999812,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 48,
+              "mismatches": [],
+              "name": "hidden_random",
+              "positions_checked": 219,
+              "seed": 20261208,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 48,
+              "undefined_positions_skipped": 0
+            },
+            "length_generalization": {
+              "cases_total": 113,
+              "description": "lengths 4..5: exhaustive length 4, seeded sample of longer lengths; visible cases excluded",
+              "error": null,
+              "inference_seconds": 0.6673845039999833,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 113,
+              "mismatches": [],
+              "name": "length_generalization",
+              "positions_checked": 484,
+              "seed": 20261209,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 113,
+              "undefined_positions_skipped": 0
+            }
+          },
+          "causality": {
+            "applicable": false,
+            "passed": true
+          },
+          "compilable": true,
+          "compile_seconds": 0.9896028309999565,
+          "error": null,
+          "expression": {
+            "op": "selector_width",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "tokens"
+              },
+              "op": "select",
+              "queries": {
+                "op": "tokens"
+              }
+            }
+          },
+          "parameter_bytes_uncompressed": 4212,
+          "parameter_count": 1053,
+          "reward": 0.9998947,
+          "reward_components": {
+            "causality_gate": 1.0,
+            "hidden_accuracy_macro": 1.0,
+            "hidden_accuracy_micro": 1.0,
+            "resource_penalty": 0.0001053,
+            "reward": 0.9998947
+          },
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "histogram",
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": {
+            "cases_total": 16,
+            "note": "visible prompt cases are diagnostics only and excluded from reward",
+            "transformer_accuracy": 1.0,
+            "transformer_cases_passed": 16
+          }
+        }
+      ],
+      "sandbox_errors": 0,
+      "task_id": "histogram",
+      "valid": 5
+    },
+    "previous_token": {
+      "candidates": 5,
+      "compilable": 3,
+      "mean_reward": 0.59989314,
+      "reports": [
+        {
+          "case_sets": {
+            "family_generalization": {
+              "cases_total": 113,
+              "description": "constant, alternating, monotone, and repeated-motif sequences; visible cases excluded",
+              "error": null,
+              "inference_seconds": 0.9149293329999182,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 113,
+              "mismatches": [],
+              "name": "family_generalization",
+              "positions_checked": 367,
+              "seed": null,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 113,
+              "undefined_positions_skipped": 113
+            },
+            "hidden_random": {
+              "cases_total": 48,
+              "description": "48 seeded random sequences over lengths 1..5, excluding all visible prompt cases",
+              "error": null,
+              "inference_seconds": 1.2222077199999148,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 48,
+              "mismatches": [],
+              "name": "hidden_random",
+              "positions_checked": 171,
+              "seed": 20261208,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 48,
+              "undefined_positions_skipped": 48
+            },
+            "length_generalization": {
+              "cases_total": 113,
+              "description": "lengths 4..5: exhaustive length 4, seeded sample of longer lengths; visible cases excluded",
+              "error": null,
+              "inference_seconds": 0.9080451569998331,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 113,
+              "mismatches": [],
+              "name": "length_generalization",
+              "positions_checked": 371,
+              "seed": 20261209,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 113,
+              "undefined_positions_skipped": 113
+            }
+          },
+          "causality": {
+            "applicable": true,
+            "case_set": {
+              "cases_total": 24,
+              "description": "seeded random cases for prefix and future-perturbation checks",
+              "name": "causality_probe",
+              "seed": 20261225
+            },
+            "cases": 24,
+            "future_perturbation_checks": 87,
+            "future_perturbation_checks_passed": 87,
+            "passed": true,
+            "prefix_checks": 24,
+            "prefix_checks_passed": 24,
+            "violations": []
+          },
+          "compilable": true,
+          "compile_seconds": 1.006556756000009,
+          "error": null,
+          "expression": {
+            "default": null,
+            "op": "aggregate",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "left": {
+                  "op": "indices"
+                },
+                "op": "sub",
+                "right": 1
+              }
+            },
+            "value": {
+              "op": "tokens"
+            }
+          },
+          "parameter_bytes_uncompressed": 7124,
+          "parameter_count": 1781,
+          "reward": 0.9998219,
+          "reward_components": {
+            "causality_gate": 1.0,
+            "hidden_accuracy_macro": 1.0,
+            "hidden_accuracy_micro": 1.0,
+            "resource_penalty": 0.0001781,
+            "reward": 0.9998219
+          },
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "previous_token",
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": {
+            "cases_total": 16,
+            "note": "visible prompt cases are diagnostics only and excluded from reward",
+            "transformer_accuracy": 1.0,
+            "transformer_cases_passed": 16
+          }
+        },
+        {
+          "case_sets": {
+            "family_generalization": {
+              "cases_total": 113,
+              "description": "constant, alternating, monotone, and repeated-motif sequences; visible cases excluded",
+              "error": null,
+              "inference_seconds": 0.9170901569998477,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 113,
+              "mismatches": [],
+              "name": "family_generalization",
+              "positions_checked": 367,
+              "seed": null,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 113,
+              "undefined_positions_skipped": 113
+            },
+            "hidden_random": {
+              "cases_total": 48,
+              "description": "48 seeded random sequences over lengths 1..5, excluding all visible prompt cases",
+              "error": null,
+              "inference_seconds": 1.2397870760000842,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 48,
+              "mismatches": [],
+              "name": "hidden_random",
+              "positions_checked": 171,
+              "seed": 20261208,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 48,
+              "undefined_positions_skipped": 48
+            },
+            "length_generalization": {
+              "cases_total": 113,
+              "description": "lengths 4..5: exhaustive length 4, seeded sample of longer lengths; visible cases excluded",
+              "error": null,
+              "inference_seconds": 0.9108076099998925,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 113,
+              "mismatches": [],
+              "name": "length_generalization",
+              "positions_checked": 371,
+              "seed": 20261209,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 113,
+              "undefined_positions_skipped": 113
+            }
+          },
+          "causality": {
+            "applicable": true,
+            "case_set": {
+              "cases_total": 24,
+              "description": "seeded random cases for prefix and future-perturbation checks",
+              "name": "causality_probe",
+              "seed": 20261225
+            },
+            "cases": 24,
+            "future_perturbation_checks": 87,
+            "future_perturbation_checks_passed": 87,
+            "passed": true,
+            "prefix_checks": 24,
+            "prefix_checks_passed": 24,
+            "violations": []
+          },
+          "compilable": true,
+          "compile_seconds": 1.0370852119999654,
+          "error": null,
+          "expression": {
+            "default": null,
+            "op": "aggregate",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "left": {
+                  "op": "indices"
+                },
+                "op": "sub",
+                "right": 1
+              }
+            },
+            "value": {
+              "op": "tokens"
+            }
+          },
+          "parameter_bytes_uncompressed": 7124,
+          "parameter_count": 1781,
+          "reward": 0.9998219,
+          "reward_components": {
+            "causality_gate": 1.0,
+            "hidden_accuracy_macro": 1.0,
+            "hidden_accuracy_micro": 1.0,
+            "resource_penalty": 0.0001781,
+            "reward": 0.9998219
+          },
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "previous_token",
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": {
+            "cases_total": 16,
+            "note": "visible prompt cases are diagnostics only and excluded from reward",
+            "transformer_accuracy": 1.0,
+            "transformer_cases_passed": 16
+          }
+        },
+        {
+          "case_sets": {
+            "family_generalization": {
+              "cases_total": 113,
+              "description": "constant, alternating, monotone, and repeated-motif sequences; visible cases excluded",
+              "error": null,
+              "inference_seconds": 0.9182366779998574,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 113,
+              "mismatches": [],
+              "name": "family_generalization",
+              "positions_checked": 367,
+              "seed": null,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 113,
+              "undefined_positions_skipped": 113
+            },
+            "hidden_random": {
+              "cases_total": 48,
+              "description": "48 seeded random sequences over lengths 1..5, excluding all visible prompt cases",
+              "error": null,
+              "inference_seconds": 1.2501617210000404,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 48,
+              "mismatches": [],
+              "name": "hidden_random",
+              "positions_checked": 171,
+              "seed": 20261208,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 48,
+              "undefined_positions_skipped": 48
+            },
+            "length_generalization": {
+              "cases_total": 113,
+              "description": "lengths 4..5: exhaustive length 4, seeded sample of longer lengths; visible cases excluded",
+              "error": null,
+              "inference_seconds": 0.9096661720000156,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 113,
+              "mismatches": [],
+              "name": "length_generalization",
+              "positions_checked": 371,
+              "seed": 20261209,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 113,
+              "undefined_positions_skipped": 113
+            }
+          },
+          "causality": {
+            "applicable": true,
+            "case_set": {
+              "cases_total": 24,
+              "description": "seeded random cases for prefix and future-perturbation checks",
+              "name": "causality_probe",
+              "seed": 20261225
+            },
+            "cases": 24,
+            "future_perturbation_checks": 87,
+            "future_perturbation_checks_passed": 87,
+            "passed": true,
+            "prefix_checks": 24,
+            "prefix_checks_passed": 24,
+            "violations": []
+          },
+          "compilable": true,
+          "compile_seconds": 1.0303348070001448,
+          "error": null,
+          "expression": {
+            "default": null,
+            "op": "aggregate",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "left": {
+                  "op": "indices"
+                },
+                "op": "sub",
+                "right": 1
+              }
+            },
+            "value": {
+              "op": "tokens"
+            }
+          },
+          "parameter_bytes_uncompressed": 7124,
+          "parameter_count": 1781,
+          "reward": 0.9998219,
+          "reward_components": {
+            "causality_gate": 1.0,
+            "hidden_accuracy_macro": 1.0,
+            "hidden_accuracy_micro": 1.0,
+            "resource_penalty": 0.0001781,
+            "reward": 0.9998219
+          },
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "previous_token",
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": {
+            "cases_total": 16,
+            "note": "visible prompt cases are diagnostics only and excluded from reward",
+            "transformer_accuracy": 1.0,
+            "transformer_cases_passed": 16
+          }
+        },
+        {
+          "case_sets": {},
+          "causality": null,
+          "compilable": false,
+          "compile_seconds": null,
+          "error": "compile failure: NotImplementedError: Unsupported RASP expressions:\naggregate: Categorical aggregate only supports None as default value.",
+          "expression": {
+            "default": 0,
+            "op": "aggregate",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "left": {
+                  "op": "indices"
+                },
+                "op": "sub",
+                "right": 1
+              }
+            },
+            "value": {
+              "op": "tokens"
+            }
+          },
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "reward": 0.0,
+          "reward_components": null,
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "previous_token",
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": null
+        },
+        {
+          "case_sets": {},
+          "causality": null,
+          "compilable": false,
+          "compile_seconds": null,
+          "error": "compile failure: NotImplementedError: Unsupported RASP expressions:\naggregate: Categorical aggregate only supports None as default value.",
+          "expression": {
+            "default": 0,
+            "op": "aggregate",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "left": {
+                  "op": "indices"
+                },
+                "op": "sub",
+                "right": 1
+              }
+            },
+            "value": {
+              "op": "tokens"
+            }
+          },
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "reward": 0.0,
+          "reward_components": null,
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "previous_token",
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": null
+        }
+      ],
+      "sandbox_errors": 0,
+      "task_id": "previous_token",
+      "valid": 5
+    },
+    "reverse": {
+      "candidates": 5,
+      "compilable": 3,
+      "mean_reward": 0.59891078,
+      "reports": [
+        {
+          "case_sets": {
+            "family_generalization": {
+              "cases_total": 113,
+              "description": "constant, alternating, monotone, and repeated-motif sequences; visible cases excluded",
+              "error": null,
+              "inference_seconds": 1.512792085000001,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 113,
+              "mismatches": [],
+              "name": "family_generalization",
+              "positions_checked": 480,
+              "seed": null,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 113,
+              "undefined_positions_skipped": 0
+            },
+            "hidden_random": {
+              "cases_total": 48,
+              "description": "48 seeded random sequences over lengths 1..5, excluding all visible prompt cases",
+              "error": null,
+              "inference_seconds": 1.4937464469999213,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 48,
+              "mismatches": [],
+              "name": "hidden_random",
+              "positions_checked": 219,
+              "seed": 20261208,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 48,
+              "undefined_positions_skipped": 0
+            },
+            "length_generalization": {
+              "cases_total": 113,
+              "description": "lengths 4..5: exhaustive length 4, seeded sample of longer lengths; visible cases excluded",
+              "error": null,
+              "inference_seconds": 1.4829289399999652,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 113,
+              "mismatches": [],
+              "name": "length_generalization",
+              "positions_checked": 484,
+              "seed": 20261209,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 113,
+              "undefined_positions_skipped": 0
+            }
+          },
+          "causality": {
+            "applicable": false,
+            "passed": true
+          },
+          "compilable": true,
+          "compile_seconds": 1.0375507119999838,
+          "error": null,
+          "expression": {
+            "op": "aggregate",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "left": {
+                  "left": {
+                    "op": "selector_width",
+                    "selector": {
+                      "comparison": "TRUE",
+                      "keys": {
+                        "op": "indices"
+                      },
+                      "op": "select",
+                      "queries": {
+                        "op": "indices"
+                      }
+                    }
+                  },
+                  "op": "sub",
+                  "right": {
+                    "op": "indices"
+                  }
+                },
+                "op": "sub",
+                "right": 1
+              }
+            },
+            "value": {
+              "op": "tokens"
+            }
+          },
+          "parameter_bytes_uncompressed": 75020,
+          "parameter_count": 18755,
+          "reward": 0.9981245,
+          "reward_components": {
+            "causality_gate": 1.0,
+            "hidden_accuracy_macro": 1.0,
+            "hidden_accuracy_micro": 1.0,
+            "resource_penalty": 0.0018755,
+            "reward": 0.9981245
+          },
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "reverse",
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": {
+            "cases_total": 16,
+            "note": "visible prompt cases are diagnostics only and excluded from reward",
+            "transformer_accuracy": 1.0,
+            "transformer_cases_passed": 16
+          }
+        },
+        {
+          "case_sets": {},
+          "causality": null,
+          "compilable": false,
+          "compile_seconds": null,
+          "error": "compile failure: NotImplementedError: Expression <tracr.rasp.rasp.Full object at 0x7f25b1ff9310> cannot be translated to a model component.",
+          "expression": {
+            "op": "aggregate",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "left": {
+                  "left": {
+                    "op": "length"
+                  },
+                  "op": "sub",
+                  "right": {
+                    "op": "indices"
+                  }
+                },
+                "op": "sub",
+                "right": {
+                  "op": "const",
+                  "value": 1
+                }
+              },
+              "op": "select",
+              "queries": {
+                "op": "indices"
+              }
+            },
+            "value": {
+              "op": "tokens"
+            }
+          },
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "reward": 0.0,
+          "reward_components": null,
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "reverse",
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": null
+        },
+        {
+          "case_sets": {
+            "family_generalization": {
+              "cases_total": 113,
+              "description": "constant, alternating, monotone, and repeated-motif sequences; visible cases excluded",
+              "error": null,
+              "inference_seconds": 1.5274614480001674,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 113,
+              "mismatches": [],
+              "name": "family_generalization",
+              "positions_checked": 480,
+              "seed": null,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 113,
+              "undefined_positions_skipped": 0
+            },
+            "hidden_random": {
+              "cases_total": 48,
+              "description": "48 seeded random sequences over lengths 1..5, excluding all visible prompt cases",
+              "error": null,
+              "inference_seconds": 1.5246276200000466,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 48,
+              "mismatches": [],
+              "name": "hidden_random",
+              "positions_checked": 219,
+              "seed": 20261208,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 48,
+              "undefined_positions_skipped": 0
+            },
+            "length_generalization": {
+              "cases_total": 113,
+              "description": "lengths 4..5: exhaustive length 4, seeded sample of longer lengths; visible cases excluded",
+              "error": null,
+              "inference_seconds": 1.5062389180000082,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 113,
+              "mismatches": [],
+              "name": "length_generalization",
+              "positions_checked": 484,
+              "seed": 20261209,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 113,
+              "undefined_positions_skipped": 0
+            }
+          },
+          "causality": {
+            "applicable": false,
+            "passed": true
+          },
+          "compilable": true,
+          "compile_seconds": 1.0983130310000888,
+          "error": null,
+          "expression": {
+            "op": "aggregate",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "left": {
+                  "left": {
+                    "op": "length"
+                  },
+                  "op": "sub",
+                  "right": {
+                    "op": "indices"
+                  }
+                },
+                "op": "sub",
+                "right": 1
+              }
+            },
+            "value": {
+              "op": "tokens"
+            }
+          },
+          "parameter_bytes_uncompressed": 75020,
+          "parameter_count": 18755,
+          "reward": 0.9981245,
+          "reward_components": {
+            "causality_gate": 1.0,
+            "hidden_accuracy_macro": 1.0,
+            "hidden_accuracy_micro": 1.0,
+            "resource_penalty": 0.0018755,
+            "reward": 0.9981245
+          },
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "reverse",
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": {
+            "cases_total": 16,
+            "note": "visible prompt cases are diagnostics only and excluded from reward",
+            "transformer_accuracy": 1.0,
+            "transformer_cases_passed": 16
+          }
+        },
+        {
+          "case_sets": {},
+          "causality": null,
+          "compilable": false,
+          "compile_seconds": null,
+          "error": "compile failure: NotImplementedError: Expression <tracr.rasp.rasp.Full object at 0x7fbed1244c50> cannot be translated to a model component.",
+          "expression": {
+            "op": "aggregate",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "left": {
+                  "left": {
+                    "op": "length"
+                  },
+                  "op": "sub",
+                  "right": {
+                    "op": "indices"
+                  }
+                },
+                "op": "sub",
+                "right": {
+                  "op": "const",
+                  "value": 1
+                }
+              }
+            },
+            "value": {
+              "op": "tokens"
+            }
+          },
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "reward": 0.0,
+          "reward_components": null,
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "reverse",
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": null
+        },
+        {
+          "case_sets": {
+            "family_generalization": {
+              "cases_total": 113,
+              "description": "constant, alternating, monotone, and repeated-motif sequences; visible cases excluded",
+              "error": null,
+              "inference_seconds": 1.503776470000048,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 113,
+              "mismatches": [],
+              "name": "family_generalization",
+              "positions_checked": 480,
+              "seed": null,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 113,
+              "undefined_positions_skipped": 0
+            },
+            "hidden_random": {
+              "cases_total": 48,
+              "description": "48 seeded random sequences over lengths 1..5, excluding all visible prompt cases",
+              "error": null,
+              "inference_seconds": 1.5315420209999502,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 48,
+              "mismatches": [],
+              "name": "hidden_random",
+              "positions_checked": 219,
+              "seed": 20261208,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 48,
+              "undefined_positions_skipped": 0
+            },
+            "length_generalization": {
+              "cases_total": 113,
+              "description": "lengths 4..5: exhaustive length 4, seeded sample of longer lengths; visible cases excluded",
+              "error": null,
+              "inference_seconds": 1.490936136000073,
+              "interpreter_accuracy": 1.0,
+              "interpreter_cases_passed": 113,
+              "mismatches": [],
+              "name": "length_generalization",
+              "positions_checked": 484,
+              "seed": 20261209,
+              "transformer_accuracy": 1.0,
+              "transformer_cases_passed": 113,
+              "undefined_positions_skipped": 0
+            }
+          },
+          "causality": {
+            "applicable": false,
+            "passed": true
+          },
+          "compilable": true,
+          "compile_seconds": 1.1258965340000486,
+          "error": null,
+          "expression": {
+            "op": "aggregate",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "left": {
+                  "left": {
+                    "op": "length"
+                  },
+                  "op": "sub",
+                  "right": 1
+                },
+                "op": "sub",
+                "right": {
+                  "op": "indices"
+                }
+              }
+            },
+            "value": {
+              "op": "tokens"
+            }
+          },
+          "parameter_bytes_uncompressed": 67804,
+          "parameter_count": 16951,
+          "reward": 0.9983049,
+          "reward_components": {
+            "causality_gate": 1.0,
+            "hidden_accuracy_macro": 1.0,
+            "hidden_accuracy_micro": 1.0,
+            "resource_penalty": 0.0016951,
+            "reward": 0.9983049
+          },
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "reverse",
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": {
+            "cases_total": 16,
+            "note": "visible prompt cases are diagnostics only and excluded from reward",
+            "transformer_accuracy": 1.0,
+            "transformer_cases_passed": 16
+          }
+        }
+      ],
+      "sandbox_errors": 0,
+      "task_id": "reverse",
+      "valid": 5
+    },
+    "sort": {
+      "candidates": 5,
+      "compilable": 0,
+      "mean_reward": 0.0,
+      "reports": [
+        {
+          "case_sets": {},
+          "causality": null,
+          "compilable": false,
+          "compile_seconds": null,
+          "error": "invalid expression: expression node must be a JSON object",
+          "expression": null,
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "reward": 0.0,
+          "reward_components": null,
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "sort",
+          "valid": false,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": null
+        },
+        {
+          "case_sets": {},
+          "causality": null,
+          "compilable": false,
+          "compile_seconds": null,
+          "error": "invalid expression: expression node must be a JSON object",
+          "expression": null,
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "reward": 0.0,
+          "reward_components": null,
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "sort",
+          "valid": false,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": null
+        },
+        {
+          "case_sets": {},
+          "causality": null,
+          "compilable": false,
+          "compile_seconds": null,
+          "error": "invalid expression: expression node must be a JSON object",
+          "expression": null,
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "reward": 0.0,
+          "reward_components": null,
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "sort",
+          "valid": false,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": null
+        },
+        {
+          "case_sets": {},
+          "causality": null,
+          "compilable": false,
+          "compile_seconds": null,
+          "error": "invalid expression: expression node must be a JSON object",
+          "expression": null,
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "reward": 0.0,
+          "reward_components": null,
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "sort",
+          "valid": false,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": null
+        },
+        {
+          "case_sets": {},
+          "causality": null,
+          "compilable": false,
+          "compile_seconds": null,
+          "error": "invalid expression: expression node must be a JSON object",
+          "expression": null,
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "reward": 0.0,
+          "reward_components": null,
+          "sandbox": {
+            "cpu_seconds": 121,
+            "isolated": true,
+            "memory_mb": 4096,
+            "timeout_seconds": 120.0
+          },
+          "task_id": "sort",
+          "valid": false,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          },
+          "visible_diagnostic": null
+        }
+      ],
+      "sandbox_errors": 0,
+      "task_id": "sort",
+      "valid": 0
+    }
+  }
+}

@@ -1,0 +1,1523 @@
+{
+  "aggregate": {
+    "candidates": 25,
+    "compilable": 11,
+    "configured_cost_usd": 0.14513399999999999,
+    "execution_failure_rate": 0.0,
+    "invalid_rate": 0.24,
+    "k": 5,
+    "macro_pass_at_1": 0.44000000000000006,
+    "macro_pass_at_k": 0.6,
+    "micro_pass_at_1": 0.44,
+    "passed": 11,
+    "provider_reported_cost": null,
+    "task_count": 5,
+    "total_tokens": 84588,
+    "uncompilable_rate": 0.32,
+    "valid": 19
+  },
+  "candidate_file": "results/candidates.jsonl",
+  "candidate_source": "openai-compatible",
+  "case_split": "held_out",
+  "experiment": "candidate_evaluation",
+  "tasks": {
+    "fraction_so_far": {
+      "candidates": 5,
+      "case_split": "held_out",
+      "compilable": 0,
+      "configured_cost_usd": 0.032422,
+      "cost_records": 5,
+      "execution_failed": 0,
+      "execution_failure_rate": 0.0,
+      "invalid": 1,
+      "invalid_rate": 0.2,
+      "k": 5,
+      "pass_at_1": 0.0,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "provider_cost_records": 0,
+      "provider_reported_cost": null,
+      "results": [
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 35,
+          "causal_prefix_checks_passed": 0,
+          "compilable": false,
+          "compile_seconds": null,
+          "cost_usd": 0.005213,
+          "error": "compile failure: NotImplementedError: Unsupported RASP expressions:\naggregate: An aggregate's output encoding must match its input encoding. Input: Encoding.CATEGORICAL   Output: Encoding.NUMERICAL  ",
+          "expression": {
+            "op": "aggregate",
+            "selector": {
+              "comparison": "<=",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "op": "indices"
+              }
+            },
+            "value": {
+              "op": "numerical",
+              "value": {
+                "comparison": "==",
+                "left": {
+                  "op": "tokens"
+                },
+                "op": "compare",
+                "right": 1
+              }
+            }
+          },
+          "generation_parse_error": null,
+          "inference_seconds": null,
+          "interpreter_cases_passed": 0,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "passed": false,
+          "positions_checked": 0,
+          "provider_cost": null,
+          "sample_index": 0,
+          "task_id": "fraction_so_far",
+          "transformer_cases_passed": 0,
+          "undefined_positions_skipped": 0,
+          "usage": {
+            "completion_tokens": 982,
+            "prompt_tokens": 2267,
+            "total_tokens": 3249
+          },
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        },
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 35,
+          "causal_prefix_checks_passed": 0,
+          "compilable": false,
+          "compile_seconds": null,
+          "cost_usd": 0.008411,
+          "error": "invalid expression: expression node must be a JSON object",
+          "expression": null,
+          "generation_parse_error": "no JSON expression object found in response",
+          "inference_seconds": null,
+          "interpreter_cases_passed": 0,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "passed": false,
+          "positions_checked": 0,
+          "provider_cost": null,
+          "sample_index": 1,
+          "task_id": "fraction_so_far",
+          "transformer_cases_passed": 0,
+          "undefined_positions_skipped": 0,
+          "usage": {
+            "completion_tokens": 2048,
+            "prompt_tokens": 2267,
+            "total_tokens": 4315
+          },
+          "valid": false,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        },
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 35,
+          "causal_prefix_checks_passed": 0,
+          "compilable": false,
+          "compile_seconds": null,
+          "cost_usd": 0.007895,
+          "error": "compile failure: NotImplementedError: Unsupported RASP expressions:\naggregate: An aggregate's output encoding must match its input encoding. Input: Encoding.CATEGORICAL   Output: Encoding.NUMERICAL  ",
+          "expression": {
+            "op": "aggregate",
+            "selector": {
+              "comparison": "<=",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "op": "indices"
+              }
+            },
+            "value": {
+              "op": "numerical",
+              "value": {
+                "comparison": "==",
+                "left": {
+                  "op": "tokens"
+                },
+                "op": "compare",
+                "right": 1
+              }
+            }
+          },
+          "generation_parse_error": null,
+          "inference_seconds": null,
+          "interpreter_cases_passed": 0,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "passed": false,
+          "positions_checked": 0,
+          "provider_cost": null,
+          "sample_index": 2,
+          "task_id": "fraction_so_far",
+          "transformer_cases_passed": 0,
+          "undefined_positions_skipped": 0,
+          "usage": {
+            "completion_tokens": 1876,
+            "prompt_tokens": 2267,
+            "total_tokens": 4143
+          },
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        },
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 35,
+          "causal_prefix_checks_passed": 0,
+          "compilable": false,
+          "compile_seconds": null,
+          "cost_usd": 0.00677,
+          "error": "compile failure: NotImplementedError: Unsupported RASP expressions:\naggregate: An aggregate's output encoding must match its input encoding. Input: Encoding.CATEGORICAL   Output: Encoding.NUMERICAL  ",
+          "expression": {
+            "op": "aggregate",
+            "selector": {
+              "comparison": "<=",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "op": "indices"
+              }
+            },
+            "value": {
+              "op": "numerical",
+              "value": {
+                "comparison": "==",
+                "left": {
+                  "op": "tokens"
+                },
+                "op": "compare",
+                "right": 1
+              }
+            }
+          },
+          "generation_parse_error": null,
+          "inference_seconds": null,
+          "interpreter_cases_passed": 0,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "passed": false,
+          "positions_checked": 0,
+          "provider_cost": null,
+          "sample_index": 3,
+          "task_id": "fraction_so_far",
+          "transformer_cases_passed": 0,
+          "undefined_positions_skipped": 0,
+          "usage": {
+            "completion_tokens": 1501,
+            "prompt_tokens": 2267,
+            "total_tokens": 3768
+          },
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        },
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 35,
+          "causal_prefix_checks_passed": 0,
+          "compilable": false,
+          "compile_seconds": null,
+          "cost_usd": 0.004133,
+          "error": "compile failure: NotImplementedError: Unsupported RASP expressions:\naggregate: An aggregate's output encoding must match its input encoding. Input: Encoding.CATEGORICAL   Output: Encoding.NUMERICAL  ",
+          "expression": {
+            "op": "aggregate",
+            "selector": {
+              "comparison": "<=",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "op": "indices"
+              }
+            },
+            "value": {
+              "op": "numerical",
+              "value": {
+                "comparison": "==",
+                "left": {
+                  "op": "tokens"
+                },
+                "op": "compare",
+                "right": 1
+              }
+            }
+          },
+          "generation_parse_error": null,
+          "inference_seconds": null,
+          "interpreter_cases_passed": 0,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "passed": false,
+          "positions_checked": 0,
+          "provider_cost": null,
+          "sample_index": 4,
+          "task_id": "fraction_so_far",
+          "transformer_cases_passed": 0,
+          "undefined_positions_skipped": 0,
+          "usage": {
+            "completion_tokens": 622,
+            "prompt_tokens": 2267,
+            "total_tokens": 2889
+          },
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        }
+      ],
+      "task_id": "fraction_so_far",
+      "token_records": 5,
+      "total_tokens": 18364,
+      "uncompilable": 4,
+      "uncompilable_rate": 0.8,
+      "unique_expressions": 2,
+      "valid": 4
+    },
+    "histogram": {
+      "candidates": 5,
+      "case_split": "held_out",
+      "compilable": 5,
+      "configured_cost_usd": 0.014771,
+      "cost_records": 5,
+      "execution_failed": 0,
+      "execution_failure_rate": 0.0,
+      "invalid": 0,
+      "invalid_rate": 0.0,
+      "k": 5,
+      "pass_at_1": 1.0,
+      "pass_at_k": 1.0,
+      "passed": 5,
+      "provider_cost_records": 0,
+      "provider_reported_cost": null,
+      "results": [
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 0,
+          "causal_prefix_checks_passed": 0,
+          "compilable": true,
+          "compile_seconds": 1.0118445670000256,
+          "cost_usd": 0.002656,
+          "error": null,
+          "expression": {
+            "op": "selector_width",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "tokens"
+              },
+              "op": "select",
+              "queries": {
+                "op": "tokens"
+              }
+            }
+          },
+          "generation_parse_error": null,
+          "inference_seconds": 1.429892873999961,
+          "interpreter_cases_passed": 35,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": 4212,
+          "parameter_count": 1053,
+          "passed": true,
+          "positions_checked": 117,
+          "provider_cost": null,
+          "sample_index": 0,
+          "task_id": "histogram",
+          "transformer_cases_passed": 35,
+          "undefined_positions_skipped": 0,
+          "usage": {
+            "completion_tokens": 171,
+            "prompt_tokens": 2143,
+            "total_tokens": 2314
+          },
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        },
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 0,
+          "causal_prefix_checks_passed": 0,
+          "compilable": true,
+          "compile_seconds": 1.0118445670000256,
+          "cost_usd": 0.00307,
+          "error": null,
+          "expression": {
+            "op": "selector_width",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "tokens"
+              },
+              "op": "select",
+              "queries": {
+                "op": "tokens"
+              }
+            }
+          },
+          "generation_parse_error": null,
+          "inference_seconds": 1.429892873999961,
+          "interpreter_cases_passed": 35,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": 4212,
+          "parameter_count": 1053,
+          "passed": true,
+          "positions_checked": 117,
+          "provider_cost": null,
+          "sample_index": 1,
+          "task_id": "histogram",
+          "transformer_cases_passed": 35,
+          "undefined_positions_skipped": 0,
+          "usage": {
+            "completion_tokens": 309,
+            "prompt_tokens": 2143,
+            "total_tokens": 2452
+          },
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        },
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 0,
+          "causal_prefix_checks_passed": 0,
+          "compilable": true,
+          "compile_seconds": 1.0118445670000256,
+          "cost_usd": 0.00307,
+          "error": null,
+          "expression": {
+            "op": "selector_width",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "tokens"
+              },
+              "op": "select",
+              "queries": {
+                "op": "tokens"
+              }
+            }
+          },
+          "generation_parse_error": null,
+          "inference_seconds": 1.429892873999961,
+          "interpreter_cases_passed": 35,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": 4212,
+          "parameter_count": 1053,
+          "passed": true,
+          "positions_checked": 117,
+          "provider_cost": null,
+          "sample_index": 2,
+          "task_id": "histogram",
+          "transformer_cases_passed": 35,
+          "undefined_positions_skipped": 0,
+          "usage": {
+            "completion_tokens": 309,
+            "prompt_tokens": 2143,
+            "total_tokens": 2452
+          },
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        },
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 0,
+          "causal_prefix_checks_passed": 0,
+          "compilable": true,
+          "compile_seconds": 1.0118445670000256,
+          "cost_usd": 0.003082,
+          "error": null,
+          "expression": {
+            "op": "selector_width",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "tokens"
+              },
+              "op": "select",
+              "queries": {
+                "op": "tokens"
+              }
+            }
+          },
+          "generation_parse_error": null,
+          "inference_seconds": 1.429892873999961,
+          "interpreter_cases_passed": 35,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": 4212,
+          "parameter_count": 1053,
+          "passed": true,
+          "positions_checked": 117,
+          "provider_cost": null,
+          "sample_index": 3,
+          "task_id": "histogram",
+          "transformer_cases_passed": 35,
+          "undefined_positions_skipped": 0,
+          "usage": {
+            "completion_tokens": 313,
+            "prompt_tokens": 2143,
+            "total_tokens": 2456
+          },
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        },
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 0,
+          "causal_prefix_checks_passed": 0,
+          "compilable": true,
+          "compile_seconds": 1.0118445670000256,
+          "cost_usd": 0.002893,
+          "error": null,
+          "expression": {
+            "op": "selector_width",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "tokens"
+              },
+              "op": "select",
+              "queries": {
+                "op": "tokens"
+              }
+            }
+          },
+          "generation_parse_error": null,
+          "inference_seconds": 1.429892873999961,
+          "interpreter_cases_passed": 35,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": 4212,
+          "parameter_count": 1053,
+          "passed": true,
+          "positions_checked": 117,
+          "provider_cost": null,
+          "sample_index": 4,
+          "task_id": "histogram",
+          "transformer_cases_passed": 35,
+          "undefined_positions_skipped": 0,
+          "usage": {
+            "completion_tokens": 250,
+            "prompt_tokens": 2143,
+            "total_tokens": 2393
+          },
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        }
+      ],
+      "task_id": "histogram",
+      "token_records": 5,
+      "total_tokens": 12067,
+      "uncompilable": 0,
+      "uncompilable_rate": 0.0,
+      "unique_expressions": 1,
+      "valid": 5
+    },
+    "previous_token": {
+      "candidates": 5,
+      "case_split": "held_out",
+      "compilable": 3,
+      "configured_cost_usd": 0.026238,
+      "cost_records": 5,
+      "execution_failed": 0,
+      "execution_failure_rate": 0.0,
+      "invalid": 0,
+      "invalid_rate": 0.0,
+      "k": 5,
+      "pass_at_1": 0.6,
+      "pass_at_k": 1.0,
+      "passed": 3,
+      "provider_cost_records": 0,
+      "provider_reported_cost": null,
+      "results": [
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 35,
+          "causal_prefix_checks_passed": 35,
+          "compilable": true,
+          "compile_seconds": 0.6234373720001258,
+          "cost_usd": 0.004113,
+          "error": null,
+          "expression": {
+            "default": null,
+            "op": "aggregate",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "left": {
+                  "op": "indices"
+                },
+                "op": "sub",
+                "right": 1
+              }
+            },
+            "value": {
+              "op": "tokens"
+            }
+          },
+          "generation_parse_error": null,
+          "inference_seconds": 1.1388880310000786,
+          "interpreter_cases_passed": 35,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": 7124,
+          "parameter_count": 1781,
+          "passed": true,
+          "positions_checked": 82,
+          "provider_cost": null,
+          "sample_index": 0,
+          "task_id": "previous_token",
+          "transformer_cases_passed": 35,
+          "undefined_positions_skipped": 35,
+          "usage": {
+            "completion_tokens": 652,
+            "prompt_tokens": 2157,
+            "total_tokens": 2809
+          },
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        },
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 35,
+          "causal_prefix_checks_passed": 35,
+          "compilable": true,
+          "compile_seconds": 0.6234373720001258,
+          "cost_usd": 0.005367,
+          "error": null,
+          "expression": {
+            "default": null,
+            "op": "aggregate",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "left": {
+                  "op": "indices"
+                },
+                "op": "sub",
+                "right": 1
+              }
+            },
+            "value": {
+              "op": "tokens"
+            }
+          },
+          "generation_parse_error": null,
+          "inference_seconds": 1.1388880310000786,
+          "interpreter_cases_passed": 35,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": 7124,
+          "parameter_count": 1781,
+          "passed": true,
+          "positions_checked": 82,
+          "provider_cost": null,
+          "sample_index": 1,
+          "task_id": "previous_token",
+          "transformer_cases_passed": 35,
+          "undefined_positions_skipped": 35,
+          "usage": {
+            "completion_tokens": 1070,
+            "prompt_tokens": 2157,
+            "total_tokens": 3227
+          },
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        },
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 35,
+          "causal_prefix_checks_passed": 35,
+          "compilable": true,
+          "compile_seconds": 0.6234373720001258,
+          "cost_usd": 0.005766,
+          "error": null,
+          "expression": {
+            "default": null,
+            "op": "aggregate",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "left": {
+                  "op": "indices"
+                },
+                "op": "sub",
+                "right": 1
+              }
+            },
+            "value": {
+              "op": "tokens"
+            }
+          },
+          "generation_parse_error": null,
+          "inference_seconds": 1.1388880310000786,
+          "interpreter_cases_passed": 35,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": 7124,
+          "parameter_count": 1781,
+          "passed": true,
+          "positions_checked": 82,
+          "provider_cost": null,
+          "sample_index": 2,
+          "task_id": "previous_token",
+          "transformer_cases_passed": 35,
+          "undefined_positions_skipped": 35,
+          "usage": {
+            "completion_tokens": 1203,
+            "prompt_tokens": 2157,
+            "total_tokens": 3360
+          },
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        },
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 35,
+          "causal_prefix_checks_passed": 0,
+          "compilable": false,
+          "compile_seconds": null,
+          "cost_usd": 0.003876,
+          "error": "compile failure: NotImplementedError: Unsupported RASP expressions:\naggregate: Categorical aggregate only supports None as default value.",
+          "expression": {
+            "default": 0,
+            "op": "aggregate",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "left": {
+                  "op": "indices"
+                },
+                "op": "sub",
+                "right": 1
+              }
+            },
+            "value": {
+              "op": "tokens"
+            }
+          },
+          "generation_parse_error": null,
+          "inference_seconds": null,
+          "interpreter_cases_passed": 0,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "passed": false,
+          "positions_checked": 0,
+          "provider_cost": null,
+          "sample_index": 3,
+          "task_id": "previous_token",
+          "transformer_cases_passed": 0,
+          "undefined_positions_skipped": 0,
+          "usage": {
+            "completion_tokens": 573,
+            "prompt_tokens": 2157,
+            "total_tokens": 2730
+          },
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        },
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 35,
+          "causal_prefix_checks_passed": 0,
+          "compilable": false,
+          "compile_seconds": null,
+          "cost_usd": 0.007116,
+          "error": "compile failure: NotImplementedError: Unsupported RASP expressions:\naggregate: Categorical aggregate only supports None as default value.",
+          "expression": {
+            "default": 0,
+            "op": "aggregate",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "left": {
+                  "op": "indices"
+                },
+                "op": "sub",
+                "right": 1
+              }
+            },
+            "value": {
+              "op": "tokens"
+            }
+          },
+          "generation_parse_error": null,
+          "inference_seconds": null,
+          "interpreter_cases_passed": 0,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "passed": false,
+          "positions_checked": 0,
+          "provider_cost": null,
+          "sample_index": 4,
+          "task_id": "previous_token",
+          "transformer_cases_passed": 0,
+          "undefined_positions_skipped": 0,
+          "usage": {
+            "completion_tokens": 1653,
+            "prompt_tokens": 2157,
+            "total_tokens": 3810
+          },
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        }
+      ],
+      "task_id": "previous_token",
+      "token_records": 5,
+      "total_tokens": 15936,
+      "uncompilable": 2,
+      "uncompilable_rate": 0.4,
+      "unique_expressions": 2,
+      "valid": 5
+    },
+    "reverse": {
+      "candidates": 5,
+      "case_split": "held_out",
+      "compilable": 3,
+      "configured_cost_usd": 0.030223,
+      "cost_records": 5,
+      "execution_failed": 0,
+      "execution_failure_rate": 0.0,
+      "invalid": 0,
+      "invalid_rate": 0.0,
+      "k": 5,
+      "pass_at_1": 0.6,
+      "pass_at_k": 1.0,
+      "passed": 3,
+      "provider_cost_records": 0,
+      "provider_reported_cost": null,
+      "results": [
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 0,
+          "causal_prefix_checks_passed": 0,
+          "compilable": true,
+          "compile_seconds": 0.6275980079999499,
+          "cost_usd": 0.006854,
+          "error": null,
+          "expression": {
+            "op": "aggregate",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "left": {
+                  "left": {
+                    "op": "selector_width",
+                    "selector": {
+                      "comparison": "TRUE",
+                      "keys": {
+                        "op": "indices"
+                      },
+                      "op": "select",
+                      "queries": {
+                        "op": "indices"
+                      }
+                    }
+                  },
+                  "op": "sub",
+                  "right": {
+                    "op": "indices"
+                  }
+                },
+                "op": "sub",
+                "right": 1
+              }
+            },
+            "value": {
+              "op": "tokens"
+            }
+          },
+          "generation_parse_error": null,
+          "inference_seconds": 0.9866029259999323,
+          "interpreter_cases_passed": 35,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": 75020,
+          "parameter_count": 18755,
+          "passed": true,
+          "positions_checked": 117,
+          "provider_cost": null,
+          "sample_index": 0,
+          "task_id": "reverse",
+          "transformer_cases_passed": 35,
+          "undefined_positions_skipped": 0,
+          "usage": {
+            "completion_tokens": 1570,
+            "prompt_tokens": 2144,
+            "total_tokens": 3714
+          },
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        },
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 0,
+          "causal_prefix_checks_passed": 0,
+          "compilable": false,
+          "compile_seconds": null,
+          "cost_usd": 0.005813,
+          "error": "compile failure: NotImplementedError: Expression <tracr.rasp.rasp.Full object at 0x7f454a75a490> cannot be translated to a model component.",
+          "expression": {
+            "op": "aggregate",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "left": {
+                  "left": {
+                    "op": "length"
+                  },
+                  "op": "sub",
+                  "right": {
+                    "op": "indices"
+                  }
+                },
+                "op": "sub",
+                "right": {
+                  "op": "const",
+                  "value": 1
+                }
+              },
+              "op": "select",
+              "queries": {
+                "op": "indices"
+              }
+            },
+            "value": {
+              "op": "tokens"
+            }
+          },
+          "generation_parse_error": null,
+          "inference_seconds": null,
+          "interpreter_cases_passed": 0,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "passed": false,
+          "positions_checked": 0,
+          "provider_cost": null,
+          "sample_index": 1,
+          "task_id": "reverse",
+          "transformer_cases_passed": 0,
+          "undefined_positions_skipped": 0,
+          "usage": {
+            "completion_tokens": 1223,
+            "prompt_tokens": 2144,
+            "total_tokens": 3367
+          },
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        },
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 0,
+          "causal_prefix_checks_passed": 0,
+          "compilable": true,
+          "compile_seconds": 0.028171159000066837,
+          "cost_usd": 0.006017,
+          "error": null,
+          "expression": {
+            "op": "aggregate",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "left": {
+                  "left": {
+                    "op": "length"
+                  },
+                  "op": "sub",
+                  "right": {
+                    "op": "indices"
+                  }
+                },
+                "op": "sub",
+                "right": 1
+              }
+            },
+            "value": {
+              "op": "tokens"
+            }
+          },
+          "generation_parse_error": null,
+          "inference_seconds": 0.4696401759999844,
+          "interpreter_cases_passed": 35,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": 75020,
+          "parameter_count": 18755,
+          "passed": true,
+          "positions_checked": 117,
+          "provider_cost": null,
+          "sample_index": 2,
+          "task_id": "reverse",
+          "transformer_cases_passed": 35,
+          "undefined_positions_skipped": 0,
+          "usage": {
+            "completion_tokens": 1291,
+            "prompt_tokens": 2144,
+            "total_tokens": 3435
+          },
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        },
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 0,
+          "causal_prefix_checks_passed": 0,
+          "compilable": false,
+          "compile_seconds": null,
+          "cost_usd": 0.005048,
+          "error": "compile failure: NotImplementedError: Expression <tracr.rasp.rasp.Full object at 0x7f454ad60c90> cannot be translated to a model component.",
+          "expression": {
+            "op": "aggregate",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "left": {
+                  "left": {
+                    "op": "length"
+                  },
+                  "op": "sub",
+                  "right": {
+                    "op": "indices"
+                  }
+                },
+                "op": "sub",
+                "right": {
+                  "op": "const",
+                  "value": 1
+                }
+              }
+            },
+            "value": {
+              "op": "tokens"
+            }
+          },
+          "generation_parse_error": null,
+          "inference_seconds": null,
+          "interpreter_cases_passed": 0,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "passed": false,
+          "positions_checked": 0,
+          "provider_cost": null,
+          "sample_index": 3,
+          "task_id": "reverse",
+          "transformer_cases_passed": 0,
+          "undefined_positions_skipped": 0,
+          "usage": {
+            "completion_tokens": 968,
+            "prompt_tokens": 2144,
+            "total_tokens": 3112
+          },
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        },
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 0,
+          "causal_prefix_checks_passed": 0,
+          "compilable": true,
+          "compile_seconds": 0.5723615629999586,
+          "cost_usd": 0.006491,
+          "error": null,
+          "expression": {
+            "op": "aggregate",
+            "selector": {
+              "comparison": "==",
+              "keys": {
+                "op": "indices"
+              },
+              "op": "select",
+              "queries": {
+                "left": {
+                  "left": {
+                    "op": "length"
+                  },
+                  "op": "sub",
+                  "right": 1
+                },
+                "op": "sub",
+                "right": {
+                  "op": "indices"
+                }
+              }
+            },
+            "value": {
+              "op": "tokens"
+            }
+          },
+          "generation_parse_error": null,
+          "inference_seconds": 0.7061128180000651,
+          "interpreter_cases_passed": 35,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": 67804,
+          "parameter_count": 16951,
+          "passed": true,
+          "positions_checked": 117,
+          "provider_cost": null,
+          "sample_index": 4,
+          "task_id": "reverse",
+          "transformer_cases_passed": 35,
+          "undefined_positions_skipped": 0,
+          "usage": {
+            "completion_tokens": 1449,
+            "prompt_tokens": 2144,
+            "total_tokens": 3593
+          },
+          "valid": true,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        }
+      ],
+      "task_id": "reverse",
+      "token_records": 5,
+      "total_tokens": 17221,
+      "uncompilable": 2,
+      "uncompilable_rate": 0.4,
+      "unique_expressions": 5,
+      "valid": 5
+    },
+    "sort": {
+      "candidates": 5,
+      "case_split": "held_out",
+      "compilable": 0,
+      "configured_cost_usd": 0.041479999999999996,
+      "cost_records": 5,
+      "execution_failed": 0,
+      "execution_failure_rate": 0.0,
+      "invalid": 5,
+      "invalid_rate": 1.0,
+      "k": 5,
+      "pass_at_1": 0.0,
+      "pass_at_k": 0.0,
+      "passed": 0,
+      "provider_cost_records": 0,
+      "provider_reported_cost": null,
+      "results": [
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 0,
+          "causal_prefix_checks_passed": 0,
+          "compilable": false,
+          "compile_seconds": null,
+          "cost_usd": 0.008296,
+          "error": "invalid expression: expression node must be a JSON object",
+          "expression": null,
+          "generation_parse_error": "no JSON expression object found in response",
+          "inference_seconds": null,
+          "interpreter_cases_passed": 0,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "passed": false,
+          "positions_checked": 0,
+          "provider_cost": null,
+          "sample_index": 0,
+          "task_id": "sort",
+          "transformer_cases_passed": 0,
+          "undefined_positions_skipped": 0,
+          "usage": {
+            "completion_tokens": 2048,
+            "prompt_tokens": 2152,
+            "total_tokens": 4200
+          },
+          "valid": false,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        },
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 0,
+          "causal_prefix_checks_passed": 0,
+          "compilable": false,
+          "compile_seconds": null,
+          "cost_usd": 0.008296,
+          "error": "invalid expression: expression node must be a JSON object",
+          "expression": null,
+          "generation_parse_error": "no JSON expression object found in response",
+          "inference_seconds": null,
+          "interpreter_cases_passed": 0,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "passed": false,
+          "positions_checked": 0,
+          "provider_cost": null,
+          "sample_index": 1,
+          "task_id": "sort",
+          "transformer_cases_passed": 0,
+          "undefined_positions_skipped": 0,
+          "usage": {
+            "completion_tokens": 2048,
+            "prompt_tokens": 2152,
+            "total_tokens": 4200
+          },
+          "valid": false,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        },
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 0,
+          "causal_prefix_checks_passed": 0,
+          "compilable": false,
+          "compile_seconds": null,
+          "cost_usd": 0.008296,
+          "error": "invalid expression: expression node must be a JSON object",
+          "expression": null,
+          "generation_parse_error": "no JSON expression object found in response",
+          "inference_seconds": null,
+          "interpreter_cases_passed": 0,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "passed": false,
+          "positions_checked": 0,
+          "provider_cost": null,
+          "sample_index": 2,
+          "task_id": "sort",
+          "transformer_cases_passed": 0,
+          "undefined_positions_skipped": 0,
+          "usage": {
+            "completion_tokens": 2048,
+            "prompt_tokens": 2152,
+            "total_tokens": 4200
+          },
+          "valid": false,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        },
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 0,
+          "causal_prefix_checks_passed": 0,
+          "compilable": false,
+          "compile_seconds": null,
+          "cost_usd": 0.008296,
+          "error": "invalid expression: expression node must be a JSON object",
+          "expression": null,
+          "generation_parse_error": "no JSON expression object found in response",
+          "inference_seconds": null,
+          "interpreter_cases_passed": 0,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "passed": false,
+          "positions_checked": 0,
+          "provider_cost": null,
+          "sample_index": 3,
+          "task_id": "sort",
+          "transformer_cases_passed": 0,
+          "undefined_positions_skipped": 0,
+          "usage": {
+            "completion_tokens": 2048,
+            "prompt_tokens": 2152,
+            "total_tokens": 4200
+          },
+          "valid": false,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        },
+        {
+          "candidate_source": "openai-compatible",
+          "case_split": "held_out",
+          "cases_total": 35,
+          "causal_prefix_checks_expected": 0,
+          "causal_prefix_checks_passed": 0,
+          "compilable": false,
+          "compile_seconds": null,
+          "cost_usd": 0.008296,
+          "error": "invalid expression: expression node must be a JSON object",
+          "expression": null,
+          "generation_parse_error": "no JSON expression object found in response",
+          "inference_seconds": null,
+          "interpreter_cases_passed": 0,
+          "mismatches": [],
+          "model": "amazon-ergo-1-0",
+          "parameter_bytes_uncompressed": null,
+          "parameter_count": null,
+          "passed": false,
+          "positions_checked": 0,
+          "provider_cost": null,
+          "sample_index": 4,
+          "task_id": "sort",
+          "transformer_cases_passed": 0,
+          "undefined_positions_skipped": 0,
+          "usage": {
+            "completion_tokens": 2048,
+            "prompt_tokens": 2152,
+            "total_tokens": 4200
+          },
+          "valid": false,
+          "versions": {
+            "dm-haiku": "0.0.13",
+            "jax": "0.4.35",
+            "jaxlib": "0.4.35",
+            "numpy": "1.26.4",
+            "tracr": "1.0.0"
+          }
+        }
+      ],
+      "task_id": "sort",
+      "token_records": 5,
+      "total_tokens": 21000,
+      "uncompilable": 0,
+      "uncompilable_rate": 0.0,
+      "unique_expressions": 1,
+      "valid": 0
+    }
+  }
+}

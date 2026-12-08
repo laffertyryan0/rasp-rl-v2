@@ -117,6 +117,28 @@ class LocalStubClientTests(unittest.TestCase):
             server.server_close()
             thread.join(timeout=5)
 
+    def test_reasoning_effort_is_optional(self):
+        server = HTTPServer(("127.0.0.1", 0), _StubHandler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            env = {
+                "OPENAI_API_KEY": "test-key",
+                "OPENAI_MODEL": "stub-model",
+                "OPENAI_BASE_URL": f"http://127.0.0.1:{server.server_port}/v1",
+            }
+            with patch.dict(os.environ, env, clear=True):
+                client = OpenAICompatibleClient.from_env(timeout=5)
+                client.generate("system", "user", 0.5, 64)
+                self.assertNotIn("reasoning_effort", server.received)
+                client.generate("system", "user", 0.5, 64,
+                                reasoning_effort="low")
+                self.assertEqual(server.received["reasoning_effort"], "low")
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=5)
+
 
 if __name__ == "__main__":
     unittest.main()

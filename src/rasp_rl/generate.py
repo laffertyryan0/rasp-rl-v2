@@ -169,7 +169,7 @@ class OpenAICompatibleClient:
         )
 
     def generate(self, system: str, user: str, temperature: float,
-                 max_tokens: int) -> dict:
+                 max_tokens: int, reasoning_effort: str | None = None) -> dict:
         payload = {
             "model": self.model,
             "messages": [
@@ -180,6 +180,10 @@ class OpenAICompatibleClient:
             "max_tokens": max_tokens,
             "stream": False,
         }
+        # Optional OpenAI-compatible extension used by reasoning models.
+        # Omitted by default so other providers keep their existing behavior.
+        if reasoning_effort:
+            payload["reasoning_effort"] = reasoning_effort
         request = urllib.request.Request(
             self.base_url + "/chat/completions",
             data=json.dumps(payload).encode(),
@@ -267,6 +271,8 @@ def main(argv=None):
                         help="samples per task (default: 5)")
     parser.add_argument("--temperature", type=float, default=0.8)
     parser.add_argument("--max-tokens", type=int, default=1024)
+    parser.add_argument("--reasoning-effort", default=None,
+                        help="optional provider reasoning effort (e.g. low/medium/high)")
     parser.add_argument("--timeout", type=float, default=120.0)
     parser.add_argument("--resume", action="store_true",
                         help="append to --out and skip existing task/sample indices")
@@ -317,6 +323,7 @@ def main(argv=None):
                     "source": "openai-compatible",
                     "model": client.model,
                     "base_url": client.base_url,
+                    "reasoning_effort": args.reasoning_effort,
                     "created_at": datetime.now(timezone.utc).isoformat(),
                     "expression": None,
                     "raw_response": None,
@@ -329,7 +336,8 @@ def main(argv=None):
                 }
                 try:
                     response = client.generate(
-                        system, user, args.temperature, args.max_tokens
+                        system, user, args.temperature, args.max_tokens,
+                        reasoning_effort=args.reasoning_effort,
                     )
                     record.update({
                         "raw_response": response["content"][:20000],

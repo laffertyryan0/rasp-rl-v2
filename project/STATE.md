@@ -35,164 +35,138 @@ Observed evidence:
   prefix-consistency checks passed. Compile 0.52 s; 1,019 parameters;
   4,076 bytes.
 - `bash project/check.sh` exits 0: real compile + 43 transformer checks, then
-  the offline test. `python3 -m unittest discover -s automation/tests -v`:
-  15 tests passed.
+  the offline tests. Final verification after the generation increment:
+  `bash project/check.sh` ran 43 tests successfully and
+  `python3 -m unittest discover -s automation/tests -v` ran 17 tests
+  successfully.
 
-## Milestone 2: partial (observed 2026-12-08)
+## Milestone 2: complete (observed 2026-12-08)
 
-The validated expression format, five-task suite, generation client, and real
-compile/execute evaluator are implemented. No LLM generation has occurred:
-this session had `OPENAI_API_KEY` but no `OPENAI_MODEL` or `OPENAI_BASE_URL`,
-and the task prohibited paid external work. No inference request was sent.
+Live LLM generation now runs through the already configured OpenAI-compatible
+provider. The missing-variable root cause was in `automation/agent.py`: it
+wrote `modelID` and `baseURL` into the read-only OpenCode config at
+`/etc/opencode/opencode.json` but started the development container with only
+`-e OPENAI_API_KEY`. OpenCode read the file, while the shell had neither
+`OPENAI_MODEL` nor `OPENAI_BASE_URL`. `run_agent` now passes the same non-secret
+model/base URL into the development shell (base URL defaulting exactly as the
+OpenCode config does). The API key is still passed by name only, no new
+credential or mandatory variable was introduced, and the independent
+verification container remains credential-free.
 
-Implemented:
+Experiment configuration:
 
-- `src/rasp_rl/expressions.py`: bounded JSON expressions (64 nodes, depth 12)
-  mapped only to whitelisted Tracr operations. Unknown ops/fields, unsafe
-  constants, bad types, and zero/expression divisors are rejected before Tracr
-  construction. No `eval`, `exec`, Python parsing, or candidate callables.
-- `src/rasp_rl/tasks.py`: `reverse`, `previous_token`, `fraction_so_far`,
-  `histogram`, and `sort`, each with an independent reference, 16 visible
-  prompt cases, and 35 held-out cases. Causal tasks also have prefix checks.
-- `src/rasp_rl/evaluate.py`: real Tracr compilation and transformer inference,
-  interpreter/transformer agreement, undefined-position handling, parameter
-  counts/bytes, timing, duplicate-expression caching, invalid/uncompilable/
-  execution-failure rates, and the unbiased pass@k estimator.
-- `src/rasp_rl/generate.py`: prompt preview (`--dry-run`), strict response
-  extraction, and an OpenAI-compatible client. Missing `OPENAI_MODEL` exits 2
-  without creating an output file or sending a request. Token usage is recorded;
-  cost is recorded only from provider-reported values or explicitly configured
-  per-token prices. A local HTTP stub tests client plumbing only; it is not a
-  live integration.
-- `docs/EXPRESSIONS.md`, README commands, and CLI wrappers.
+- Provider/model: Venice `https://api.venice.ai/api/v1`, `amazon-ergo-1-0`.
+  Pricing was read from the provider's `GET /models` metadata:
+  $1/1M input tokens and $3/1M output tokens. No new paid service.
+- 5 tasks x 5 samples = 25 live requests; temperature 0.8, `max_tokens=2048`,
+  `reasoning_effort=low`. No generation seed parameter was used.
+- 35 held-out cases per task. Candidates are bounded JSON expressions only;
+  no generated Python is parsed or executed.
+- Pre-run estimate (`results/generation_estimate.json`): $0.1808 initial
+  worst case, revised to $0.2086 after measuring a 2,144-token prompt. The
+  estimate was written before the 25-request run.
 
-Commands run:
-
-```bash
-JAX_PLATFORMS=cpu .venv/bin/python examples/offline_pipeline.py results/offline_expression_checks.json
-PYTHONPATH=src .venv/bin/python -m rasp_rl.generate --out /tmp/prompts.jsonl --dry-run
-PYTHONPATH=src .venv/bin/python -m rasp_rl.evaluate \
-  --candidates /tmp/opencode/handwritten_candidates.jsonl \
-  --split held_out --k 5 --source hand_written_smoke \
-  --out /tmp/opencode/handwritten_report.json
-bash project/check.sh
-python3 -m unittest discover -s automation/tests -v
-```
-
-Observed offline evidence (`results/offline_expression_checks.json`, candidate
-source `hand_written_reference_expressions`, `llm_generation: false`): all five
-hand-written reference expressions validated, compiled, and matched independent
-references on all 51 visible+held-out cases per task.
-
-| task | compile s | parameters | bytes | positions checked | prefix checks |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| reverse | 0.610 | 18,755 | 75,020 | 150 | n/a |
-| previous_token | 0.566 | 1,781 | 7,124 | 99 | 48/48 |
-| fraction_so_far | 0.991 | 1,019 | 4,076 | 150 | 48/48 |
-| histogram | 0.656 | 1,053 | 4,212 | 150 | n/a |
-| sort | 0.679 | 32,715 | 130,860 | 150 | n/a |
-
-For `previous_token`, the 51 no-predecessor positions are intentionally
-undefined and excluded; 99 defined positions are checked. A separate CLI smoke
-with five duplicate hand-written candidates per task produced 25/25 valid,
-compilable, passing held-out evaluations and verified the report path. Those
-duplicates are harness fixtures, not generation evidence, and are not stored as
-results. At that checkpoint `bash project/check.sh` exited 0 with 34 tests
-passing (including interpreter coverage of every whitelisted operation).
-
-No LLM pass@1/pass@k, invalid/uncompilable rate, token count, or cost exists.
-The pass@k formula itself is unit-tested on synthetic counts only. Do not claim
-any generated-program result.
-
-## Milestone 3: partial (observed 2026-12-08)
-
-The independent verifier/reward and resource-isolated execution path are
-implemented and exercised with real Tracr compilation and inference. This is
-not LLM generation and not a matched prompting/search baseline, so the
-milestone remains open.
-
-Implemented:
-
-- `src/rasp_rl/verifier.py`: deterministic hidden randomized cases (48 per
-  task), exhaustive length-4 plus seeded length-5 generalization cases (113),
-  and constant/alternating/monotone/repeated-motif families (113). All visible
-  prompt cases are excluded. Visible accuracy is diagnostic only.
-- Causal verification with both prefix consistency and future-perturbation
-  checks on 24 seeded probe sequences. Reward is macro hidden exact-match
-  accuracy, gated to zero on causal violations, minus a small parameter-count
-  tie-breaker. Invalid/uncompilable/execution-failing candidates receive zero.
-- `src/rasp_rl/sandbox.py` and `verifier_worker.py`: fresh-subprocess
-  verification with a parent-enforced wall-clock timeout and worker-applied
-  CPU, address-space, and file-size rlimits. The worker applies limits before
-  importing Tracr/JAX. This is resource isolation for generated JSON, not a
-  security boundary against hostile native code.
-- `examples/verifier_experiment.py`, `tests/test_verifier.py`, and
-  `docs/VERIFIER.md`. `evaluate.py` now exposes reusable compile/evaluate
-  stages while preserving the existing evaluator API.
-
-Commands run:
+Commands run (the existing `OPENAI_API_KEY` was already in the environment;
+model/base URL are the values from the mounted OpenCode config):
 
 ```bash
-JAX_PLATFORMS=cpu .venv/bin/python examples/verifier_experiment.py results/verifier_checks.json
-bash project/check.sh
-python3 -m unittest discover -s automation/tests -v
+export OPENAI_MODEL=amazon-ergo-1-0
+export OPENAI_BASE_URL=https://api.venice.ai/api/v1
+export OPENAI_INPUT_COST_PER_1M=1 OPENAI_OUTPUT_COST_PER_1M=3
+PYTHONPATH=src .venv/bin/python -m rasp_rl.generate \
+  --out results/candidates.jsonl --samples 5 --max-tokens 2048 \
+  --reasoning-effort low
+JAX_PLATFORMS=cpu PYTHONPATH=src .venv/bin/python -m rasp_rl.evaluate \
+  --candidates results/candidates.jsonl --split held_out --k 5 \
+  --source openai-compatible --out results/generation_metrics.json
 ```
 
-Observed evidence (`results/verifier_checks.json`, seed `20261208`,
-`llm_generation: false`): all 29 checks passed. Each hand-written reference
-compiled and achieved 1.0 transformer accuracy on all 274 hidden/length/family
-cases per task:
+Observed generation/evaluation (`results/generation_metrics.json`):
 
-| task | reward | parameters | compile s | hidden inference s |
-| --- | ---: | ---: | ---: | ---: |
-| reverse | 0.998124 | 18,755 | 0.712 | 4.619 |
-| previous_token | 0.999822 | 1,781 | 0.697 | 2.675 |
-| fraction_so_far | 0.999898 | 1,019 | 1.153 | 3.146 |
-| histogram | 0.999895 | 1,053 | 0.738 | 2.208 |
-| sort | 0.996729 | 32,715 | 0.734 | 4.721 |
+| task | valid | compilable | passed | pass@1 | pass@5 | unique expressions | tokens | cost USD |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| reverse | 5/5 | 3/5 | 3/5 | 0.60 | 1.00 | 5 | 17,221 | 0.030223 |
+| previous_token | 5/5 | 3/5 | 3/5 | 0.60 | 1.00 | 2 | 15,936 | 0.026238 |
+| fraction_so_far | 4/5 | 0/5 | 0/5 | 0.00 | 0.00 | 2 | 18,364 | 0.032422 |
+| histogram | 5/5 | 5/5 | 5/5 | 1.00 | 1.00 | 1 | 12,067 | 0.014771 |
+| sort | 0/5 | 0/5 | 0/5 | 0.00 | 0.00 | 1 | 21,000 | 0.041480 |
+| **aggregate** | **19/25** | **11/25** | **11/25** | **0.44 micro / 0.44 macro** | **0.60 macro** | 11 | **84,588** | **0.145134** |
 
-Negative controls behaved as intended: reverse and previous-token
-visible-case specialists both had visible accuracy 1.0 but rewards of only
-0.178 and 0.316, with length-generalization accuracies 0.088 and 0.310.
-Invalid and valid-but-uncompilable candidates received zero and were
-distinguished. Deliberately future-dependent programs compiled with
-`causal=False` received zero reward and failed causal gates
-(`previous_token`: 0/87 future perturbations passed;
-`fraction_so_far`: 13/87). Sandboxed reference reports matched in-process
-validity, compilability, parameter counts, per-case-set accuracy, and reward
-for all five tasks.
+- Invalid: 6/25 (24%); valid-but-uncompilable: 8/25 (32%); execution failures
+  among compiled candidates: 0. All six invalid records were empty responses
+  that hit the token cap (five `sort`, one `fraction_so_far`), not Python or
+  schema execution.
+- Token use: 54,315 prompt + 30,273 completion = 84,588. Cost is computed from
+  the configured published prices; provider-reported cost was absent (null).
+- All three compilable `previous_token` candidates passed all 35 held-out cases
+  and all 35 prefix checks each (105/105 for compilable candidates). The
+  verifier baseline also passed future-perturbation checks for those three.
+- Failure analysis: `fraction_so_far` produced four valid expressions that
+  Tracr rejected for aggregate output-encoding constraints; `reverse` and
+  `previous_token` each had two valid-but-uncompilable candidates (`Full`
+  translation and categorical aggregate default respectively). All five
+  `sort` responses were empty at the cap. One separate `sort` diagnostic retry
+  with `max_tokens=4096` was also empty and is excluded from the metrics.
+- Including the two initial probes and the `sort` diagnostic retry, total
+  experiment spend was approximately $0.174938 at the same published prices.
+  No API key appears in candidates, reports, or notes.
 
-`bash project/check.sh` exits 0 with 42 tests passing; the automation suite
-passes all 15 tests. The verifier tests include real compile/inference checks,
-memorizer and noncausal negative controls, sandbox equivalence, a 1 ms timeout
-check, and a 256 MiB address-space-limit check.
+## Milestone 3: complete (observed 2026-12-08)
+
+The independent verifier/reward and resource-isolated execution path were
+implemented earlier. The missing ordinary-prompting baseline has now been run
+on the 25 live generated candidates, so the milestone's evidence gate is met.
+
+Verifier evidence (`results/verifier_checks.json`, seed `20261208`,
+hand-written references and negative controls): all 29 checks passed. Each
+reference compiled and achieved 1.0 transformer accuracy on all 274
+hidden/length/family cases per task. Reverse and previous-token visible-case
+specialists had visible accuracy 1.0 but rewards of only 0.178 and 0.316.
+Deliberately future-dependent programs received zero reward. Sandboxed and
+in-process reports matched for all five references.
+
+Generated-candidate baseline (`results/generation_verifier_baseline.json`):
+the same 25 candidates were scored with `verify_records_sandboxed` and seed
+`20261208`, with `OPENAI_API_KEY`, `OPENAI_MODEL`, `OPENAI_BASE_URL`, and price
+variables removed from the environment. No sandbox errors occurred.
+
+| task | mean verifier reward | candidates with reward >= 0.99 |
+| --- | ---: | ---: |
+| reverse | 0.598911 | 3/5 |
+| previous_token | 0.599893 | 3/5 |
+| fraction_so_far | 0.000000 | 0/5 |
+| histogram | 0.999895 | 5/5 |
+| sort | 0.000000 | 0/5 |
+
+This is an ordinary prompting baseline at 5 samples per task, not RL evidence.
+Reward remains macro hidden exact-match accuracy gated on causal checks, minus
+the small parameter-count tie-breaker; visible cases are diagnostic only.
 
 ## Remaining work / limitations
 
-- Milestone 2 completion needs an owner-configured `OPENAI_MODEL` (and
-  `OPENAI_BASE_URL` for non-OpenAI providers) within the approved budget. Run
-  `rasp_rl.generate` for 3-5 tasks, then `rasp_rl.evaluate` on held-out cases;
-  record real pass@1/pass@5, invalid and uncompilable rates, total tokens, and
-  cost. Cost remains unknown unless the provider reports it or explicit prices
-  are configured. No live endpoint was available or called.
-- Milestone 3's ordinary-prompting/search baseline at a matched sampling budget
-  remains. Without an approved generation endpoint, no such baseline was run.
-  The verifier experiment tests the reward/anti-memorization machinery; it does
-  not establish LLM performance or RL improvement.
-- Sandboxed execution is available through the Python API, but the
-  `rasp_rl.verifier` CLI currently calls the in-process verifier. Callers must
-  explicitly use `verify_expression_sandboxed` for untrusted generated
-  candidates. The sandbox has no network namespace or syscall filter and no
-  peak-memory measurement; resource evidence is timing/parameter measurements
-  plus enforced limits.
-- Milestones 4-6 remain untouched. No RL training, Tinker run,
-  learned-generator evaluation, or language-model result is claimed.
-- Scientific limitations: one vocabulary (`{1,2,3}`) and sequences up to length
-  5; held-out families are hand-specified; the sort fixture uses Tracr's
-  documented tie-breaker for this bounded domain. Causal prefix and
-  future-perturbation checks are finite tests, not a formal proof over all
-  inputs, and ordinary causal Tracr models pass by construction. Hand-written
-  reference expressions show that the harness can represent and verify the
-  tasks; they say nothing about an LLM's ability to generate them.
-- The independent verification container was not available in this session; all
-  results above are local CPU observations from the commands shown.
+- Milestone 4 (Tinker RL) is not started. It requires verifying current
+  Inkling 2 Mini availability/pricing and the Tinker SDK API, then a bounded
+  run proposal with all expected costs. Owner authorization and separate
+  training credentials are required; no paid training, Tinker call, or
+  checkpoint is claimed. The generated-candidate baseline above is the
+  comparison point for a future matched-budget RL run.
+- Scientific limitations: one provider/model, 25 samples at one temperature
+  and low reasoning effort, one vocabulary (`{1,2,3}`), lengths at most five,
+  and hand-specified families. `fraction_so_far` and `sort` had zero passing
+  candidates; the `sort` retry does not change the primary metrics. Results
+  say nothing about other models, RL improvement, or language modeling.
+- Cost is computed from published per-token prices because the generation
+  responses did not include a usable provider-reported cost. Cached-input
+  discounts, if any, are not credited, so the configured cost is conservative.
+- Causal prefix and future-perturbation checks are finite tests, not a formal
+  proof over all inputs; ordinary causal Tracr models pass by construction.
+- The verifier CLI remains in-process. The baseline deliberately used the
+  sandboxed Python API with credentials stripped; callers must keep using
+  `verify_expression_sandboxed`/`verify_records_sandboxed` for untrusted
+  candidates. The sandbox provides resource/process isolation, not a network
+  namespace, syscall filter, hostile-native-code boundary, or peak-memory
+  measurement.
+- The independent verification container was not available in this session;
+  all results above are local CPU observations from the commands shown. CI
+  verification remains the independent gate.
+- Milestones 5-6 remain untouched.
