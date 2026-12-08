@@ -97,13 +97,75 @@ undefined and excluded; 99 defined positions are checked. A separate CLI smoke
 with five duplicate hand-written candidates per task produced 25/25 valid,
 compilable, passing held-out evaluations and verified the report path. Those
 duplicates are harness fixtures, not generation evidence, and are not stored as
-results. `bash project/check.sh` exits 0 with 34 tests passing (including
-interpreter coverage of every whitelisted operation); the automation suite
-still passes all 15 tests.
+results. At that checkpoint `bash project/check.sh` exited 0 with 34 tests
+passing (including interpreter coverage of every whitelisted operation).
 
 No LLM pass@1/pass@k, invalid/uncompilable rate, token count, or cost exists.
 The pass@k formula itself is unit-tested on synthetic counts only. Do not claim
 any generated-program result.
+
+## Milestone 3: partial (observed 2026-12-08)
+
+The independent verifier/reward and resource-isolated execution path are
+implemented and exercised with real Tracr compilation and inference. This is
+not LLM generation and not a matched prompting/search baseline, so the
+milestone remains open.
+
+Implemented:
+
+- `src/rasp_rl/verifier.py`: deterministic hidden randomized cases (48 per
+  task), exhaustive length-4 plus seeded length-5 generalization cases (113),
+  and constant/alternating/monotone/repeated-motif families (113). All visible
+  prompt cases are excluded. Visible accuracy is diagnostic only.
+- Causal verification with both prefix consistency and future-perturbation
+  checks on 24 seeded probe sequences. Reward is macro hidden exact-match
+  accuracy, gated to zero on causal violations, minus a small parameter-count
+  tie-breaker. Invalid/uncompilable/execution-failing candidates receive zero.
+- `src/rasp_rl/sandbox.py` and `verifier_worker.py`: fresh-subprocess
+  verification with a parent-enforced wall-clock timeout and worker-applied
+  CPU, address-space, and file-size rlimits. The worker applies limits before
+  importing Tracr/JAX. This is resource isolation for generated JSON, not a
+  security boundary against hostile native code.
+- `examples/verifier_experiment.py`, `tests/test_verifier.py`, and
+  `docs/VERIFIER.md`. `evaluate.py` now exposes reusable compile/evaluate
+  stages while preserving the existing evaluator API.
+
+Commands run:
+
+```bash
+JAX_PLATFORMS=cpu .venv/bin/python examples/verifier_experiment.py results/verifier_checks.json
+bash project/check.sh
+python3 -m unittest discover -s automation/tests -v
+```
+
+Observed evidence (`results/verifier_checks.json`, seed `20261208`,
+`llm_generation: false`): all 29 checks passed. Each hand-written reference
+compiled and achieved 1.0 transformer accuracy on all 274 hidden/length/family
+cases per task:
+
+| task | reward | parameters | compile s | hidden inference s |
+| --- | ---: | ---: | ---: | ---: |
+| reverse | 0.998124 | 18,755 | 0.712 | 4.619 |
+| previous_token | 0.999822 | 1,781 | 0.697 | 2.675 |
+| fraction_so_far | 0.999898 | 1,019 | 1.153 | 3.146 |
+| histogram | 0.999895 | 1,053 | 0.738 | 2.208 |
+| sort | 0.996729 | 32,715 | 0.734 | 4.721 |
+
+Negative controls behaved as intended: reverse and previous-token
+visible-case specialists both had visible accuracy 1.0 but rewards of only
+0.178 and 0.316, with length-generalization accuracies 0.088 and 0.310.
+Invalid and valid-but-uncompilable candidates received zero and were
+distinguished. Deliberately future-dependent programs compiled with
+`causal=False` received zero reward and failed causal gates
+(`previous_token`: 0/87 future perturbations passed;
+`fraction_so_far`: 13/87). Sandboxed reference reports matched in-process
+validity, compilability, parameter counts, per-case-set accuracy, and reward
+for all five tasks.
+
+`bash project/check.sh` exits 0 with 42 tests passing; the automation suite
+passes all 15 tests. The verifier tests include real compile/inference checks,
+memorizer and noncausal negative controls, sandbox equivalence, a 1 ms timeout
+check, and a 256 MiB address-space-limit check.
 
 ## Remaining work / limitations
 
@@ -113,16 +175,24 @@ any generated-program result.
   record real pass@1/pass@5, invalid and uncompilable rates, total tokens, and
   cost. Cost remains unknown unless the provider reports it or explicit prices
   are configured. No live endpoint was available or called.
-- Generated expressions are bounded and never executed as Python, but compile
-  and inference currently run in-process without a hard wall-clock or memory
-  sandbox. Add resource isolation before large-scale untrusted generation.
-- Milestones 3-6 remain untouched. No verifier/reward result, RL training,
-  Tinker run, learned-generator evaluation, or language-model result is claimed.
+- Milestone 3's ordinary-prompting/search baseline at a matched sampling budget
+  remains. Without an approved generation endpoint, no such baseline was run.
+  The verifier experiment tests the reward/anti-memorization machinery; it does
+  not establish LLM performance or RL improvement.
+- Sandboxed execution is available through the Python API, but the
+  `rasp_rl.verifier` CLI currently calls the in-process verifier. Callers must
+  explicitly use `verify_expression_sandboxed` for untrusted generated
+  candidates. The sandbox has no network namespace or syscall filter and no
+  peak-memory measurement; resource evidence is timing/parameter measurements
+  plus enforced limits.
+- Milestones 4-6 remain untouched. No RL training, Tinker run,
+  learned-generator evaluation, or language-model result is claimed.
 - Scientific limitations: one vocabulary (`{1,2,3}`) and sequences up to length
-  5; the sort fixture uses Tracr's documented tie-breaker for this bounded
-  domain. Prefix consistency is necessary evidence against future-token access,
-  not a formal proof over all inputs. Hand-written reference expressions show
-  that the harness can represent and verify the tasks; they say nothing about an
-  LLM's ability to generate them.
+  5; held-out families are hand-specified; the sort fixture uses Tracr's
+  documented tie-breaker for this bounded domain. Causal prefix and
+  future-perturbation checks are finite tests, not a formal proof over all
+  inputs, and ordinary causal Tracr models pass by construction. Hand-written
+  reference expressions show that the harness can represent and verify the
+  tasks; they say nothing about an LLM's ability to generate them.
 - The independent verification container was not available in this session; all
   results above are local CPU observations from the commands shown.

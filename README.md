@@ -48,6 +48,28 @@ missing. Token usage is recorded from the endpoint. Cost is recorded only when
 the provider reports it or when `OPENAI_INPUT_COST_PER_1M` and
 `OPENAI_OUTPUT_COST_PER_1M` are explicitly configured; no prices are invented.
 
+## Independent verifier and reward (milestone 3, partial)
+
+`src/rasp_rl/verifier.py` scores real compiled transformers on deterministic
+hidden randomized cases, held-out lengths, and held-out structural families.
+Visible prompt cases are diagnostics only. Causal tasks also undergo prefix
+consistency and future-perturbation checks, and reward includes resource
+measurements. Generated candidates can run in a resource-limited subprocess
+with a hard wall-clock timeout; see `docs/VERIFIER.md`.
+
+Run the verifier experiment (hand-written references and negative controls,
+not LLM generation):
+
+```bash
+JAX_PLATFORMS=cpu .venv/bin/python examples/verifier_experiment.py results/verifier_checks.json
+```
+
+Observed evidence: all five references achieved 1.0 hidden transformer accuracy;
+visible-case specialists scored only 0.178 and 0.316 reward; deliberately
+noncausal controls were rejected; and sandboxed reports matched in-process
+reports for all five references. Milestone 3 remains partial until an ordinary
+prompting/search baseline is run at the same sampling budget.
+
 ## Autonomous development
 
 See `docs/AUTOMATION.md` for the generic workflow setup, provider spending limits, auto-merge policy and PR commands. Supply your dedicated `OPENAI_API_KEY`, `OPENAI_MODEL` and optional `OPENAI_BASE_URL` (required for non-OpenAI endpoints). No Tinker credentials are needed until a separate owner-approved training experiment.

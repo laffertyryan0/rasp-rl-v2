@@ -76,8 +76,59 @@ def _parameter_stats(model):
     )
 
 
-def evaluate_expression(task: Task, expression, cases, case_split: str) -> dict:
-    """Compile one candidate and check it against independent references."""
+def compile_expression(task: Task, expression, causal=None):
+    """Validate, build, and compile one candidate.
+
+    Returns ``(program, model, info)``.  ``program`` and ``model`` are ``None``
+    when validation, construction, or compilation fails; ``info`` always
+    contains the validity/compilability flags, timing, parameter counts, and
+    the first error.  ``causal`` overrides the task setting only for verifier
+    negative-control tests; normal evaluation uses ``task.causal``.
+    """
+    info = {
+        "valid": False,
+        "compilable": False,
+        "compile_seconds": None,
+        "parameter_count": None,
+        "parameter_bytes_uncompressed": None,
+        "versions": _versions(),
+        "error": None,
+    }
+    try:
+        validate_expression(expression)
+        info["valid"] = True
+        program = build_expression(expression)
+    except ExpressionError as exc:
+        info["error"] = f"invalid expression: {exc}"
+        return None, None, info
+    except Exception as exc:  # Tracr construction failure on a valid expression.
+        info["error"] = f"build failure: {type(exc).__name__}: {exc}"
+        return None, None, info
+
+    try:
+        from tracr.compiler import compiling
+
+        start = time.perf_counter()
+        model = compiling.compile_rasp_to_model(
+            program,
+            vocab=set(task.vocab),
+            max_seq_len=task.max_seq_len,
+            causal=task.causal if causal is None else causal,
+            compiler_bos=BOS,
+        )
+        info["compile_seconds"] = time.perf_counter() - start
+        info["compilable"] = True
+        info["parameter_count"], info["parameter_bytes_uncompressed"] = \
+            _parameter_stats(model)
+    except Exception as exc:
+        info["error"] = f"compile failure: {type(exc).__name__}: {exc}"[:2000]
+        return None, None, info
+    return program, model, info
+
+
+def evaluate_compiled(task: Task, program, model, cases, case_split: str,
+                      compile_info: dict, check_prefix: bool = True) -> dict:
+    """Run an already compiled candidate against independent references."""
     result = {
         "task_id": task.task_id,
         "case_split": case_split,
@@ -91,7 +142,8 @@ def evaluate_expression(task: Task, expression, cases, case_split: str) -> dict:
         "undefined_positions_skipped": 0,
         "causal_prefix_checks_passed": 0,
         "causal_prefix_checks_expected": (
-            sum(1 for case in cases if len(case) >= 2) if task.causal else 0
+            sum(1 for case in cases if len(case) >= 2)
+            if task.causal and check_prefix else 0
         ),
         "compile_seconds": None,
         "inference_seconds": None,
@@ -101,35 +153,8 @@ def evaluate_expression(task: Task, expression, cases, case_split: str) -> dict:
         "error": None,
         "mismatches": [],
     }
-
-    try:
-        validate_expression(expression)
-        result["valid"] = True
-        program = build_expression(expression)
-    except ExpressionError as exc:
-        result["error"] = f"invalid expression: {exc}"
-        return result
-    except Exception as exc:  # Tracr construction failure on a valid expression.
-        result["error"] = f"build failure: {type(exc).__name__}: {exc}"
-        return result
-
-    try:
-        from tracr.compiler import compiling
-
-        start = time.perf_counter()
-        model = compiling.compile_rasp_to_model(
-            program,
-            vocab=set(task.vocab),
-            max_seq_len=task.max_seq_len,
-            causal=task.causal,
-            compiler_bos=BOS,
-        )
-        result["compile_seconds"] = time.perf_counter() - start
-        result["compilable"] = True
-        result["parameter_count"], result["parameter_bytes_uncompressed"] = \
-            _parameter_stats(model)
-    except Exception as exc:
-        result["error"] = f"compile failure: {type(exc).__name__}: {exc}"[:2000]
+    result.update(compile_info)
+    if not result["compilable"]:
         return result
 
     def record_mismatch(kind, case, position, want, got):
@@ -178,7 +203,7 @@ def evaluate_expression(task: Task, expression, cases, case_split: str) -> dict:
                         record_mismatch("transformer", case, position, want, got)
             result["transformer_cases_passed"] += int(case_ok_transformer)
 
-            if task.causal and len(case) >= 2:
+            if task.causal and check_prefix and len(case) >= 2:
                 prefix = case[:-1]
                 prefix_decoded = list(model.apply([BOS, *prefix]).decoded)
                 shared = min(len(prefix_decoded), len(decoded))
@@ -206,6 +231,16 @@ def evaluate_expression(task: Task, expression, cases, case_split: str) -> dict:
         == result["causal_prefix_checks_expected"]
     )
     return result
+
+
+def evaluate_expression(task: Task, expression, cases, case_split: str,
+                        causal=None, check_prefix: bool = True) -> dict:
+    """Compile one candidate and check it against independent references."""
+    program, model, info = compile_expression(task, expression, causal=causal)
+    return evaluate_compiled(
+        task, program, model, cases, case_split, info,
+        check_prefix=check_prefix,
+    )
 
 
 def _canonical(expression):
