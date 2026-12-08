@@ -38,21 +38,91 @@ Observed evidence:
   the offline test. `python3 -m unittest discover -s automation/tests -v`:
   15 tests passed.
 
+## Milestone 2: partial (observed 2026-12-08)
+
+The validated expression format, five-task suite, generation client, and real
+compile/execute evaluator are implemented. No LLM generation has occurred:
+this session had `OPENAI_API_KEY` but no `OPENAI_MODEL` or `OPENAI_BASE_URL`,
+and the task prohibited paid external work. No inference request was sent.
+
+Implemented:
+
+- `src/rasp_rl/expressions.py`: bounded JSON expressions (64 nodes, depth 12)
+  mapped only to whitelisted Tracr operations. Unknown ops/fields, unsafe
+  constants, bad types, and zero/expression divisors are rejected before Tracr
+  construction. No `eval`, `exec`, Python parsing, or candidate callables.
+- `src/rasp_rl/tasks.py`: `reverse`, `previous_token`, `fraction_so_far`,
+  `histogram`, and `sort`, each with an independent reference, 16 visible
+  prompt cases, and 35 held-out cases. Causal tasks also have prefix checks.
+- `src/rasp_rl/evaluate.py`: real Tracr compilation and transformer inference,
+  interpreter/transformer agreement, undefined-position handling, parameter
+  counts/bytes, timing, duplicate-expression caching, invalid/uncompilable/
+  execution-failure rates, and the unbiased pass@k estimator.
+- `src/rasp_rl/generate.py`: prompt preview (`--dry-run`), strict response
+  extraction, and an OpenAI-compatible client. Missing `OPENAI_MODEL` exits 2
+  without creating an output file or sending a request. Token usage is recorded;
+  cost is recorded only from provider-reported values or explicitly configured
+  per-token prices. A local HTTP stub tests client plumbing only; it is not a
+  live integration.
+- `docs/EXPRESSIONS.md`, README commands, and CLI wrappers.
+
+Commands run:
+
+```bash
+JAX_PLATFORMS=cpu .venv/bin/python examples/offline_pipeline.py results/offline_expression_checks.json
+PYTHONPATH=src .venv/bin/python -m rasp_rl.generate --out /tmp/prompts.jsonl --dry-run
+PYTHONPATH=src .venv/bin/python -m rasp_rl.evaluate \
+  --candidates /tmp/opencode/handwritten_candidates.jsonl \
+  --split held_out --k 5 --source hand_written_smoke \
+  --out /tmp/opencode/handwritten_report.json
+bash project/check.sh
+python3 -m unittest discover -s automation/tests -v
+```
+
+Observed offline evidence (`results/offline_expression_checks.json`, candidate
+source `hand_written_reference_expressions`, `llm_generation: false`): all five
+hand-written reference expressions validated, compiled, and matched independent
+references on all 51 visible+held-out cases per task.
+
+| task | compile s | parameters | bytes | positions checked | prefix checks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| reverse | 0.610 | 18,755 | 75,020 | 150 | n/a |
+| previous_token | 0.566 | 1,781 | 7,124 | 99 | 48/48 |
+| fraction_so_far | 0.991 | 1,019 | 4,076 | 150 | 48/48 |
+| histogram | 0.656 | 1,053 | 4,212 | 150 | n/a |
+| sort | 0.679 | 32,715 | 130,860 | 150 | n/a |
+
+For `previous_token`, the 51 no-predecessor positions are intentionally
+undefined and excluded; 99 defined positions are checked. A separate CLI smoke
+with five duplicate hand-written candidates per task produced 25/25 valid,
+compilable, passing held-out evaluations and verified the report path. Those
+duplicates are harness fixtures, not generation evidence, and are not stored as
+results. `bash project/check.sh` exits 0 with 34 tests passing (including
+interpreter coverage of every whitelisted operation); the automation suite
+still passes all 15 tests.
+
+No LLM pass@1/pass@k, invalid/uncompilable rate, token count, or cost exists.
+The pass@k formula itself is unit-tested on synthetic counts only. Do not claim
+any generated-program result.
+
 ## Remaining work / limitations
 
-- Milestone 2 (LLM program generation) has not been started. This run had no
-  `OPENAI_MODEL` or `OPENAI_BASE_URL` configured and the task prohibited paid
-  external work, so no inference-endpoint calls were made and no generation
-  metrics (pass@k, invalid/uncompilable rates, tokens/cost) exist. Do not claim
-  any LLM generation results. The next increment needs an owner-configured
-  model/endpoint within the approved budget, a small validated expression
-  format mapped to Tracr operations, and 3-5 tasks with held-out cases.
-- Milestones 3-6 remain untouched. No verifier, RL training, Tinker run,
-  learned-generator evaluation, or language-model result is claimed.
-- Scientific limitations: the causal checks use one vocabulary ({1,2,3}) and
-  sequences up to length 5; prefix consistency is necessary evidence against
-  future-token access but is not a formal proof about all inputs. Tracr's
-  `default=None` semantics leave the first previous-token output undefined by
-  design, so that position is excluded rather than counted as a pass.
-- The independent verification container was not available in this session;
-  all results above are local CPU observations from the commands shown.
+- Milestone 2 completion needs an owner-configured `OPENAI_MODEL` (and
+  `OPENAI_BASE_URL` for non-OpenAI providers) within the approved budget. Run
+  `rasp_rl.generate` for 3-5 tasks, then `rasp_rl.evaluate` on held-out cases;
+  record real pass@1/pass@5, invalid and uncompilable rates, total tokens, and
+  cost. Cost remains unknown unless the provider reports it or explicit prices
+  are configured. No live endpoint was available or called.
+- Generated expressions are bounded and never executed as Python, but compile
+  and inference currently run in-process without a hard wall-clock or memory
+  sandbox. Add resource isolation before large-scale untrusted generation.
+- Milestones 3-6 remain untouched. No verifier/reward result, RL training,
+  Tinker run, learned-generator evaluation, or language-model result is claimed.
+- Scientific limitations: one vocabulary (`{1,2,3}`) and sequences up to length
+  5; the sort fixture uses Tracr's documented tie-breaker for this bounded
+  domain. Prefix consistency is necessary evidence against future-token access,
+  not a formal proof over all inputs. Hand-written reference expressions show
+  that the harness can represent and verify the tasks; they say nothing about an
+  LLM's ability to generate them.
+- The independent verification container was not available in this session; all
+  results above are local CPU observations from the commands shown.

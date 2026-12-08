@@ -1,0 +1,289 @@
+{
+  "all_passed": true,
+  "candidate_source": "hand_written_reference_expressions",
+  "experiment": "offline_expression_pipeline",
+  "llm_generation": false,
+  "note": "Validates the safe expression format, task references, real Tracr compilation and transformer inference. No LLM was called; these are not generation metrics.",
+  "tasks": {
+    "fraction_so_far": {
+      "case_split": "all",
+      "cases_total": 51,
+      "causal_prefix_checks_expected": 48,
+      "causal_prefix_checks_passed": 48,
+      "compilable": true,
+      "compile_seconds": 1.0447355700000571,
+      "error": null,
+      "expression": {
+        "op": "numerical",
+        "value": {
+          "default": 0,
+          "op": "aggregate",
+          "selector": {
+            "comparison": "<=",
+            "keys": {
+              "op": "indices"
+            },
+            "op": "select",
+            "queries": {
+              "op": "indices"
+            }
+          },
+          "value": {
+            "op": "numerical",
+            "value": {
+              "comparison": "==",
+              "left": {
+                "op": "tokens"
+              },
+              "op": "compare",
+              "right": 1
+            }
+          }
+        }
+      },
+      "inference_seconds": 2.6268961379998927,
+      "interpreter_cases_passed": 51,
+      "mismatches": [],
+      "parameter_bytes_uncompressed": 4076,
+      "parameter_count": 1019,
+      "passed": true,
+      "positions_checked": 150,
+      "solution_summary": "numerical(aggregate(select(indices, indices, <=), numerical(tokens == 1), default=0))",
+      "task_id": "fraction_so_far",
+      "transformer_cases_passed": 51,
+      "undefined_positions_skipped": 0,
+      "valid": true,
+      "versions": {
+        "dm-haiku": "0.0.13",
+        "jax": "0.4.35",
+        "jaxlib": "0.4.35",
+        "numpy": "1.26.4",
+        "tracr": "1.0.0"
+      }
+    },
+    "histogram": {
+      "case_split": "all",
+      "cases_total": 51,
+      "causal_prefix_checks_expected": 0,
+      "causal_prefix_checks_passed": 0,
+      "compilable": true,
+      "compile_seconds": 0.7116078199999265,
+      "error": null,
+      "expression": {
+        "op": "selector_width",
+        "selector": {
+          "comparison": "==",
+          "keys": {
+            "op": "tokens"
+          },
+          "op": "select",
+          "queries": {
+            "op": "tokens"
+          }
+        }
+      },
+      "inference_seconds": 1.1617059840000366,
+      "interpreter_cases_passed": 51,
+      "mismatches": [],
+      "parameter_bytes_uncompressed": 4212,
+      "parameter_count": 1053,
+      "passed": true,
+      "positions_checked": 150,
+      "solution_summary": "selector_width(select(tokens, tokens, ==))",
+      "task_id": "histogram",
+      "transformer_cases_passed": 51,
+      "undefined_positions_skipped": 0,
+      "valid": true,
+      "versions": {
+        "dm-haiku": "0.0.13",
+        "jax": "0.4.35",
+        "jaxlib": "0.4.35",
+        "numpy": "1.26.4",
+        "tracr": "1.0.0"
+      }
+    },
+    "previous_token": {
+      "case_split": "all",
+      "cases_total": 51,
+      "causal_prefix_checks_expected": 48,
+      "causal_prefix_checks_passed": 48,
+      "compilable": true,
+      "compile_seconds": 0.6741831350000211,
+      "error": null,
+      "expression": {
+        "op": "aggregate",
+        "selector": {
+          "comparison": "==",
+          "keys": {
+            "op": "indices"
+          },
+          "op": "select",
+          "queries": {
+            "left": {
+              "op": "indices"
+            },
+            "op": "sub",
+            "right": 1
+          }
+        },
+        "value": {
+          "op": "tokens"
+        }
+      },
+      "inference_seconds": 1.3254140869998992,
+      "interpreter_cases_passed": 51,
+      "mismatches": [],
+      "parameter_bytes_uncompressed": 7124,
+      "parameter_count": 1781,
+      "passed": true,
+      "positions_checked": 99,
+      "solution_summary": "aggregate(select(indices, indices - 1, ==), tokens) with default=None",
+      "task_id": "previous_token",
+      "transformer_cases_passed": 51,
+      "undefined_positions_skipped": 51,
+      "valid": true,
+      "versions": {
+        "dm-haiku": "0.0.13",
+        "jax": "0.4.35",
+        "jaxlib": "0.4.35",
+        "numpy": "1.26.4",
+        "tracr": "1.0.0"
+      }
+    },
+    "reverse": {
+      "case_split": "all",
+      "cases_total": 51,
+      "causal_prefix_checks_expected": 0,
+      "causal_prefix_checks_passed": 0,
+      "compilable": true,
+      "compile_seconds": 0.6960249349999685,
+      "error": null,
+      "expression": {
+        "op": "aggregate",
+        "selector": {
+          "comparison": "==",
+          "keys": {
+            "op": "indices"
+          },
+          "op": "select",
+          "queries": {
+            "left": {
+              "left": {
+                "op": "length"
+              },
+              "op": "sub",
+              "right": {
+                "op": "indices"
+              }
+            },
+            "op": "sub",
+            "right": 1
+          }
+        },
+        "value": {
+          "op": "tokens"
+        }
+      },
+      "inference_seconds": 1.4789833990000716,
+      "interpreter_cases_passed": 51,
+      "mismatches": [],
+      "parameter_bytes_uncompressed": 75020,
+      "parameter_count": 18755,
+      "passed": true,
+      "positions_checked": 150,
+      "solution_summary": "aggregate(select(indices, length - indices - 1, ==), tokens)",
+      "task_id": "reverse",
+      "transformer_cases_passed": 51,
+      "undefined_positions_skipped": 0,
+      "valid": true,
+      "versions": {
+        "dm-haiku": "0.0.13",
+        "jax": "0.4.35",
+        "jaxlib": "0.4.35",
+        "numpy": "1.26.4",
+        "tracr": "1.0.0"
+      }
+    },
+    "sort": {
+      "case_split": "all",
+      "cases_total": 51,
+      "causal_prefix_checks_expected": 0,
+      "causal_prefix_checks_passed": 0,
+      "compilable": true,
+      "compile_seconds": 0.7607073900001069,
+      "error": null,
+      "expression": {
+        "op": "aggregate",
+        "selector": {
+          "comparison": "==",
+          "keys": {
+            "op": "selector_width",
+            "selector": {
+              "comparison": "<",
+              "keys": {
+                "left": {
+                  "op": "tokens"
+                },
+                "op": "add",
+                "right": {
+                  "left": {
+                    "op": "indices"
+                  },
+                  "op": "div",
+                  "right": 5
+                }
+              },
+              "op": "select",
+              "queries": {
+                "left": {
+                  "op": "tokens"
+                },
+                "op": "add",
+                "right": {
+                  "left": {
+                    "op": "indices"
+                  },
+                  "op": "div",
+                  "right": 5
+                }
+              }
+            }
+          },
+          "op": "select",
+          "queries": {
+            "op": "indices"
+          }
+        },
+        "value": {
+          "op": "tokens"
+        }
+      },
+      "inference_seconds": 1.46979492499986,
+      "interpreter_cases_passed": 51,
+      "mismatches": [],
+      "parameter_bytes_uncompressed": 130860,
+      "parameter_count": 32715,
+      "passed": true,
+      "positions_checked": 150,
+      "solution_summary": "aggregate(select(selector_width(select(keys, keys, <)), indices, ==), tokens), keys = tokens + indices / 5",
+      "task_id": "sort",
+      "transformer_cases_passed": 51,
+      "undefined_positions_skipped": 0,
+      "valid": true,
+      "versions": {
+        "dm-haiku": "0.0.13",
+        "jax": "0.4.35",
+        "jaxlib": "0.4.35",
+        "numpy": "1.26.4",
+        "tracr": "1.0.0"
+      }
+    }
+  },
+  "versions": {
+    "dm-haiku": "0.0.13",
+    "jax": "0.4.35",
+    "jaxlib": "0.4.35",
+    "numpy": "1.26.4",
+    "tracr": "1.0.0"
+  }
+}
