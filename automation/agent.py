@@ -144,7 +144,8 @@ def run_agent(work, binary, prompt_path):
     for k in ('OPENAI_API_KEY', 'OPENAI_MODEL'):
         if not os.environ.get(k):
             raise ValueError(f'Missing {k}')
-    cfg = config(os.environ.get('OPENAI_BASE_URL') or 'https://api.openai.com/v1', os.environ['OPENAI_MODEL'],
+    base_url = os.environ.get('OPENAI_BASE_URL') or 'https://api.openai.com/v1'
+    cfg = config(base_url, os.environ['OPENAI_MODEL'],
                  int(os.environ.get('OPENAI_CONTEXT_TOKENS') or '131072'),
                  int(os.environ.get('OPENAI_OUTPUT_TOKENS') or '16384'))
     with tempfile.TemporaryDirectory() as tmp:
@@ -154,7 +155,14 @@ def run_agent(work, binary, prompt_path):
                '--mount', f'type=bind,src={Path(work).resolve()},dst=/workspace',
                '--mount', f'type=bind,src={Path(binary).resolve()},dst=/usr/local/bin/opencode,readonly',
                '--mount', f'type=bind,src={p},dst=/etc/opencode/opencode.json,readonly',
-               '--workdir', '/workspace', '-e', 'OPENAI_API_KEY', '-e', 'HOME=/tmp/agent-home', '-e', 'CI=true', IMAGE,
+               '--workdir', '/workspace',
+               # OpenCode reads model/base URL from its config file.  The shell
+               # needs the same non-secret settings to run live experiments;
+               # pass the key by name only and never put it in the command.
+               '-e', 'OPENAI_API_KEY',
+               '-e', f'OPENAI_MODEL={os.environ["OPENAI_MODEL"]}',
+               '-e', f'OPENAI_BASE_URL={base_url}',
+               '-e', 'HOME=/tmp/agent-home', '-e', 'CI=true', IMAGE,
                'bash', '-c', 'mkdir -p "$HOME"; exec opencode run --standalone --model development/coder --agent build "$1"',
                'launch', Path(prompt_path).read_text()]
         # No GitHub or training keys, host credentials, runner directory or Docker socket mounted.

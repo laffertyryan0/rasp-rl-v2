@@ -49,6 +49,55 @@ class PolicyTests(unittest.TestCase):
         with self.assertRaises(ValueError): agent.config('http://example.com','foo',100,10)
         with self.assertRaises(ValueError): agent.config('https://example.com','foo',100,100)
 
+    def test_development_shell_reuses_provider_configuration(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            prompt = Path(tmp) / 'prompt.txt'
+            prompt.write_text('prompt')
+            env = {
+                'PATH': os.environ.get('PATH', ''),
+                'HOME': os.environ.get('HOME', ''),
+                'OPENAI_API_KEY': 'secret-key',
+                'OPENAI_MODEL': 'vendor/model',
+                'OPENAI_BASE_URL': 'https://provider.example/v1',
+            }
+            captured = {}
+            class Result:
+                returncode = 0
+            def fake_run(cmd, env=None, check=False):
+                captured['cmd'] = cmd
+                captured['env'] = env
+                return Result()
+            with patch.dict(os.environ, env, clear=True), \
+                    patch.object(agent.sp, 'run', side_effect=fake_run):
+                self.assertEqual(agent.run_agent(tmp, '/bin/true', prompt), 0)
+            cmd = captured['cmd']
+            self.assertIn('OPENAI_API_KEY', cmd)
+            self.assertIn('OPENAI_MODEL=vendor/model', cmd)
+            self.assertIn('OPENAI_BASE_URL=https://provider.example/v1', cmd)
+            self.assertNotIn('secret-key', ' '.join(cmd))
+            self.assertEqual(captured['env']['OPENAI_API_KEY'], 'secret-key')
+
+    def test_development_shell_uses_openai_base_url_default(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            prompt = Path(tmp) / 'prompt.txt'
+            prompt.write_text('prompt')
+            env = {
+                'PATH': os.environ.get('PATH', ''),
+                'HOME': os.environ.get('HOME', ''),
+                'OPENAI_API_KEY': 'secret-key',
+                'OPENAI_MODEL': 'vendor/model',
+            }
+            captured = {}
+            class Result:
+                returncode = 0
+            def fake_run(cmd, env=None, check=False):
+                captured['cmd'] = cmd
+                return Result()
+            with patch.dict(os.environ, env, clear=True), \
+                    patch.object(agent.sp, 'run', side_effect=fake_run):
+                self.assertEqual(agent.run_agent(tmp, '/bin/true', prompt), 0)
+            self.assertIn('OPENAI_BASE_URL=https://api.openai.com/v1', captured['cmd'])
+
 
 class PatchTests(unittest.TestCase):
     def setUp(self):
