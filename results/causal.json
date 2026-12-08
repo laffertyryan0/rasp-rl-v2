@@ -1,0 +1,62 @@
+{
+  "experiments": [
+    {
+      "experiment": "previous_token",
+      "program": "tracr.compiler.lib.shift_by(1, rasp.tokens)",
+      "description": "Output position i copies input token i-1; the no-predecessor position uses Tracr default=None and is not asserted.",
+      "cases_passed": 132,
+      "cases_total": 132,
+      "causal_prefix_checks_passed": 129,
+      "observed_none_position_outputs": [
+        1,
+        2,
+        3
+      ],
+      "vocab": [
+        1,
+        2,
+        3
+      ],
+      "max_seq_len": 5,
+      "causal": true,
+      "compile_seconds": 1.0298810790000061,
+      "inference_seconds_total": 3.2417957299999784,
+      "parameter_count": 624,
+      "parameter_bytes_uncompressed": 2496,
+      "versions": {
+        "tracr": "1.0.0",
+        "jax": "0.4.35",
+        "jaxlib": "0.4.35",
+        "dm-haiku": "0.0.13",
+        "numpy": "1.26.4"
+      }
+    },
+    {
+      "experiment": "fraction_so_far",
+      "program": "tracr.compiler.lib.make_frac_prevs(rasp.tokens == 1)",
+      "description": "Output position i is the fraction of tokens up to and including i equal to the target; all positions asserted.",
+      "target": 1,
+      "cases_passed": 132,
+      "cases_total": 132,
+      "causal_prefix_checks_passed": 129,
+      "vocab": [
+        1,
+        2,
+        3
+      ],
+      "max_seq_len": 5,
+      "causal": true,
+      "compile_seconds": 0.5344155749999686,
+      "inference_seconds_total": 2.5382946349999997,
+      "parameter_count": 1019,
+      "parameter_bytes_uncompressed": 4076,
+      "versions": {
+        "tracr": "1.0.0",
+        "jax": "0.4.35",
+        "jaxlib": "0.4.35",
+        "dm-haiku": "0.0.13",
+        "numpy": "1.26.4"
+      }
+    }
+  ]
+}
